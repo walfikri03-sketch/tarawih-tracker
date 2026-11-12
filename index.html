@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0B1210" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Tarawih Tracker" />
+<link rel="apple-touch-icon" href="icon.webp" />
+<link rel="manifest" href='data:application/manifest+json,{"name":"Tarawih Tracker","short_name":"Tarawih","display":"standalone","background_color":"%230B1210","theme_color":"%230B1210","start_url":".","icons":[{"src":"icon.webp","sizes":"512x512","type":"image/webp","purpose":"any"}]}' />
+<link rel="icon" href="data:," />
+<title>Tarawih Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0B1210;
+  --bg2:#0E1713;
+  --glass:rgba(255,255,255,0.15);
+  --glass-soft:rgba(255,255,255,0.09);
+  --glass-border:rgba(255,255,255,0.2);
+  --green:#4ADE80;
+  --green-deep:#22C55E;
+  --green-dark:#14532D;
+  --teal:#2DD4BF;
+  --amber:#FBBF24;
+  --amber-soft:#FCD34D;
+  --ink:#F2F7F4;
+  --ink-2:#C9D6CF;
+  --ink-3:#A7BBB1;
+  --danger:#F87171;
+  --radius:24px;
+  --nav-h:72px;
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.45;
+  background-image:
+    radial-gradient(560px 380px at 85% -60px, rgba(74,222,128,0.10), transparent 65%),
+    radial-gradient(480px 420px at -120px 38%, rgba(45,212,191,0.06), transparent 65%),
+    linear-gradient(180deg,#0B1210 0%,#0A100E 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+button,[role="button"],select,summary{cursor:pointer}
+button{font-family:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:8px}
+
+.app{max-width:430px;margin:0 auto;padding:0 16px calc(var(--nav-h) + var(--sab) + 44px);position:relative}
+
+/* ---------- Top bar (segmented + date nav) ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  padding-top:calc(var(--sat) + 12px);padding-bottom:10px;margin:0 -16px;padding-left:16px;padding-right:16px;
+  background:linear-gradient(180deg,rgba(11,18,16,0.92) 78%,rgba(11,18,16,0));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.page-title{font-size:22px;font-weight:800;letter-spacing:-0.02em;margin:2px 0 10px}
+.page-sub{font-size:13px;color:var(--ink-3);margin:-6px 0 12px;font-weight:500}
+.seg{
+  display:flex;gap:4px;padding:4px;border-radius:999px;
+  background:var(--glass-soft);border:1px solid var(--glass-border);
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+}
+.seg button{
+  flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);
+  font-size:14px;font-weight:600;transition:background-color .15s ease,color .15s ease,transform .1s ease;
+}
+.seg button:active{transform:scale(.96)}
+.seg button[aria-selected="true"]{background:var(--green);color:#08130C;font-weight:700}
+.datenav{display:flex;align-items:center;gap:8px;margin-top:10px}
+.datenav .lbl{flex:1;text-align:center;font-size:15px;font-weight:700;letter-spacing:-0.01em}
+.datenav .lbl small{display:block;font-size:12px;color:var(--ink-3);font-weight:500;margin-top:1px}
+.nav-arrow{
+  width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1px solid var(--glass-border);
+  background:var(--glass);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+  color:var(--ink);display:flex;align-items:center;justify-content:center;
+  transition:transform .1s ease,background-color .15s ease;
+}
+.nav-arrow:active{transform:scale(.92);background:rgba(255,255,255,0.24)}
+.nav-arrow svg{width:20px;height:20px}
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+  box-shadow:0 12px 32px rgba(0,0,0,0.35),0 0 24px rgba(74,222,128,0.05),inset 0 1px 0 rgba(255,255,255,0.12);
+  padding:20px;margin-bottom:16px;
+}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:700;letter-spacing:-0.01em}
+.card .hint{font-size:13px;color:var(--ink-2);margin:0 0 12px}
+.label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.num-big{font-size:40px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:28px;padding:22px 22px 0;margin-bottom:16px;
+  background:linear-gradient(150deg,#1B5E3A 0%,#14532D 46%,#0C2E1D 100%);
+  border:1px solid rgba(134,239,172,0.35);
+  box-shadow:0 18px 40px rgba(0,0,0,0.45),0 0 34px rgba(74,222,128,0.16);
+}
+.hero .label{color:#BBF7D0}
+.hero-title{font-size:34px;font-weight:800;letter-spacing:-0.03em;line-height:1.08;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.hero-meta{font-size:14px;color:#D1FAE5;font-weight:500}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;position:relative;z-index:2}
+.hero-pct{font-size:30px;font-weight:800;letter-spacing:-0.02em}
+.hero-pct small{display:block;font-size:12px;font-weight:600;color:#BBF7D0;letter-spacing:.06em;text-transform:uppercase}
+.hero .wave{display:block;width:calc(100% + 44px);margin:6px -22px 0;height:56px}
+.hero.done-state{background:linear-gradient(150deg,#166534,#14532D 55%,#052E16)}
+.badge-libur{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,0.18);color:var(--amber-soft);
+  border:1px solid rgba(251,191,36,0.4);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:52px;padding:12px 20px;border-radius:18px;border:1px solid transparent;
+  font-size:16px;font-weight:700;transition:transform .12s ease,background-color .15s ease,box-shadow .15s ease;
+  width:100%;
+}
+.btn:active{transform:scale(.975)}
+.btn svg{width:21px;height:21px;flex:0 0 auto}
+.btn-primary{background:var(--green);color:#08130C;box-shadow:0 10px 26px rgba(74,222,128,0.32)}
+.btn-primary.is-done{background:rgba(74,222,128,0.14);color:var(--green);border-color:rgba(74,222,128,0.45);box-shadow:none}
+.btn-ghost{background:var(--glass);border-color:var(--glass-border);color:var(--ink);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.btn-danger{background:rgba(248,113,113,0.12);border-color:rgba(248,113,113,0.4);color:#FCA5A5}
+.btn-teal{background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.4);color:#5EEAD4}
+.btn-row{display:flex;gap:10px}
+.btn-row .btn{flex:1}
+.check-pop svg path{stroke-dasharray:26;stroke-dashoffset:26;animation:draw .45s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- Metrics ---------- */
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.metric{
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:16px;
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+  box-shadow:0 8px 22px rgba(0,0,0,0.3);
+}
+.metric .m-top{display:flex;align-items:center;gap:8px;color:var(--ink-3)}
+.metric .m-top svg{width:18px;height:18px;color:var(--teal)}
+.metric .m-top span{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.metric .m-val{font-size:27px;font-weight:800;letter-spacing:-0.02em;margin-top:8px;font-variant-numeric:tabular-nums}
+.metric .m-val small{font-size:14px;font-weight:600;color:var(--ink-2)}
+.metric .m-sub{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.metric .spark{margin-top:10px;display:block}
+
+/* ---------- Day rows ---------- */
+.day-list{display:flex;flex-direction:column;gap:10px}
+.day-row{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  min-height:68px;padding:12px 14px;border-radius:20px;color:var(--ink);
+  background:var(--glass);border:1px solid var(--glass-border);
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+  transition:transform .1s ease,background-color .15s ease;
+}
+.day-row:active{transform:scale(.985);background:rgba(255,255,255,0.22)}
+.day-row.today{border-color:rgba(74,222,128,0.55);box-shadow:0 0 18px rgba(74,222,128,0.14)}
+.day-row .d-num{
+  width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.14);
+}
+.day-row .d-num b{font-size:16px;line-height:1;font-variant-numeric:tabular-nums}
+.day-row .d-num i{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase;margin-top:2px}
+.day-row .d-main{flex:1;min-width:0}
+.day-row .d-main b{font-size:15.5px;font-weight:700;display:block;letter-spacing:-0.01em}
+.day-row .d-main span{font-size:13px;color:var(--ink-2);display:block}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 10px;
+  font-size:12px;font-weight:700;white-space:nowrap;flex:0 0 auto;
+}
+.pill svg{width:13px;height:13px}
+.pill.done{background:rgba(74,222,128,0.18);color:var(--green);border:1px solid rgba(74,222,128,0.4)}
+.pill.todo{background:rgba(251,191,36,0.14);color:var(--amber-soft);border:1px solid rgba(251,191,36,0.38)}
+.pill.future{background:rgba(255,255,255,0.08);color:var(--ink-2);border:1px solid rgba(255,255,255,0.16)}
+
+/* ---------- Charts ---------- */
+.chart-wrap{display:flex;align-items:flex-end;gap:6px;height:132px;padding-top:20px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end;min-width:0}
+.bar-val{font-size:11.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bar{
+  width:100%;max-width:34px;border-radius:8px 8px 4px 4px;min-height:4px;
+  background:rgba(255,255,255,0.16);transition:height .5s cubic-bezier(.22,.8,.32,1);
+}
+.bar.done{background:linear-gradient(180deg,#86EFAC,var(--green-deep))}
+.bar.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--green),0 0 16px rgba(74,222,128,0.5)}
+.bar-lbl{font-size:11px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.bar-lbl.today{color:var(--green)}
+.chart-legend{display:flex;gap:16px;margin-top:14px;font-size:12px;color:var(--ink-2);font-weight:500;flex-wrap:wrap}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* ---------- Ring ---------- */
+.ring-wrap{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:148px;height:148px;flex:0 0 148px}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-bg{stroke:rgba(255,255,255,0.12)}
+.ring-fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.22,.8,.32,1);filter:drop-shadow(0 0 8px rgba(74,222,128,0.45))}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-center b{font-size:34px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.ring-center span{font-size:11.5px;color:var(--ink-3);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.ring-stats{flex:1;min-width:0}
+.ring-stats .rs{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.09)}
+.ring-stats .rs:last-child{border-bottom:0}
+.ring-stats .rs span{font-size:13px;color:var(--ink-2);font-weight:500}
+.ring-stats .rs b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ---------- Juz grid ---------- */
+.putaran-nav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.putaran-nav .lbl{flex:1;text-align:center;font-weight:700;font-size:15px}
+.juz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.juz-cell{
+  aspect-ratio:1;border-radius:14px;border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:52px;padding:4px 2px;color:var(--ink);
+}
+.juz-cell b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.juz-cell span{font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.juz-cell.done{background:linear-gradient(150deg,rgba(74,222,128,0.85),rgba(34,197,94,0.75));border-color:rgba(134,239,172,0.6);color:#08130C}
+.juz-cell.done span{color:#14532D}
+.juz-cell.today{box-shadow:0 0 0 2px var(--green)}
+button.juz-cell{transition:transform .1s ease}
+button.juz-cell:active{transform:scale(.94)}
+
+/* ---------- Calendar ---------- */
+.cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-head{margin-bottom:8px}
+.cal-head span{text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+.cal-cell{
+  border-radius:13px;min-height:56px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:rgba(255,255,255,0.05);border:1px solid transparent;color:var(--ink);font-size:13px;
+}
+.cal-cell b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.cal-cell small{font-size:9.5px;font-weight:600;color:var(--ink-3);line-height:1.1;text-align:center}
+.cal-cell.empty{background:transparent}
+.cal-cell.sunday{opacity:.45}
+.cal-cell.prep{background:var(--glass-soft);border-color:rgba(255,255,255,0.13);width:100%;text-align:center;transition:transform .1s ease}
+.cal-cell.prep:active{transform:scale(.93)}
+.cal-cell.prep.done{background:rgba(74,222,128,0.22);border-color:rgba(74,222,128,0.45)}
+.cal-cell.prep.done small{color:var(--green)}
+.cal-cell.prep.missed{background:rgba(251,191,36,0.13);border-color:rgba(251,191,36,0.35)}
+.cal-cell.prep.missed small{color:var(--amber-soft)}
+.cal-cell.prep.today{box-shadow:0 0 0 2px var(--green)}
+.cal-cell .cdot{width:6px;height:6px;border-radius:50%}
+
+/* ---------- Stats strip ---------- */
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat-strip .metric{padding:14px 12px;text-align:left}
+.stat-strip .m-top span{font-size:11px}
+.stat-strip .m-val{font-size:23px}
+
+/* ---------- Settings ---------- */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;min-height:52px;padding:12px 14px;border-radius:14px;font-size:16px;font-family:inherit;
+  background:rgba(255,255,255,0.08);border:1px solid var(--glass-border);color:var(--ink);
+  color-scheme:dark;
+}
+.field textarea{min-height:96px;resize:vertical;line-height:1.5}
+.field input:focus,.field textarea:focus{border-color:var(--green);outline:2px solid rgba(74,222,128,0.35);outline-offset:0}
+.field .f-hint{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.switch-row{display:flex;align-items:center;gap:12px;min-height:52px}
+.switch-row .sw-txt{flex:1}
+.switch-row .sw-txt b{font-size:15px;display:block}
+.switch-row .sw-txt span{font-size:12.5px;color:var(--ink-3)}
+.switch{position:relative;width:56px;height:44px;flex:0 0 56px}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch .track{position:absolute;left:0;right:0;top:6px;height:32px;border-radius:999px;background:rgba(255,255,255,0.18);transition:background-color .18s ease;pointer-events:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s ease}
+.switch input:checked + .track{background:var(--green-deep)}
+.switch input:checked + .track::after{transform:translateX(24px)}
+.switch input:focus-visible + .track{outline:2px solid var(--green);outline-offset:2px}
+.divider{height:1px;background:rgba(255,255,255,0.1);margin:18px 0}
+input[type="file"].hidden-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+
+/* ---------- Bottom nav ---------- */
+.bottom-nav{
+  position:fixed;left:50%;transform:translateX(-50%);z-index:40;
+  bottom:calc(var(--sab) + 12px);
+  width:min(398px,calc(100vw - 24px));
+  display:flex;gap:4px;padding:8px;
+  background:rgba(16,26,21,0.72);border:1px solid var(--glass-border);border-radius:28px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 18px 42px rgba(0,0,0,0.55),0 0 22px rgba(74,222,128,0.06);
+}
+.bottom-nav button{
+  flex:1;min-height:56px;border:0;border-radius:20px;background:transparent;color:var(--ink-3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:11px;font-weight:600;transition:background-color .15s ease,color .15s ease,transform .1s ease;
+}
+.bottom-nav button svg{width:23px;height:23px}
+.bottom-nav button:active{transform:scale(.94)}
+.bottom-nav button[aria-current="page"]{background:rgba(74,222,128,0.16);color:var(--green)}
+
+/* ---------- Sheet / modal ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:60;background:rgba(3,8,6,0.62);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:flex;align-items:flex-end;justify-content:center;
+  animation:fadeIn .2s ease;
+}
+.sheet{
+  width:min(430px,100%);max-height:88vh;overflow-y:auto;
+  background:#122019;border:1px solid var(--glass-border);border-bottom:0;
+  border-radius:28px 28px 0 0;padding:14px 20px calc(var(--sab) + 22px);
+  animation:slideUp .28s cubic-bezier(.22,.8,.32,1);
+}
+.sheet .grab{width:42px;height:5px;border-radius:99px;background:rgba(255,255,255,0.25);margin:0 auto 16px}
+.sheet h3{margin:0 0 2px;font-size:19px;font-weight:800;letter-spacing:-0.01em}
+.sheet .s-sub{font-size:13.5px;color:var(--ink-2);margin:0 0 16px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:14.5px}
+.kv span{color:var(--ink-3)}
+.kv b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+@keyframes slideUp{from{transform:translateY(36px);opacity:.4}to{transform:translateY(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(16px);z-index:80;
+  bottom:calc(var(--sab) + var(--nav-h) + 104px);
+  background:#1C2B23;border:1px solid rgba(74,222,128,0.45);color:var(--ink);
+  padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+  box-shadow:0 14px 34px rgba(0,0,0,0.5);max-width:calc(100vw - 40px);text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.page{animation:pageIn .26s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.empty-note{font-size:14px;color:var(--ink-2);text-align:center;padding:18px 8px}
+.next-card{display:flex;align-items:center;gap:14px}
+.next-card .nc-ic{
+  width:48px;height:48px;flex:0 0 48px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:rgba(45,212,191,0.14);border:1px solid rgba(45,212,191,0.35);color:var(--teal);
+}
+.next-card .nc-ic svg{width:24px;height:24px}
+.next-card b{font-size:16.5px;display:block}
+.next-card span{font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- Semangat Islami ---------- */
+.semangat-card{
+  position:relative;overflow:hidden;border-radius:24px;padding:20px 20px 14px;margin-bottom:16px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(74,222,128,0.18);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 12px 32px rgba(0,0,0,0.32),inset 0 1px 0 rgba(255,255,255,0.08);
+  touch-action:pan-y;
+}
+.semangat-glow{position:absolute;left:50%;top:46%;width:280px;height:180px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(74,222,128,0.17),transparent 72%);pointer-events:none}
+.semangat-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.semangat-particle{position:absolute;border-radius:50%;background:#4ADE80;opacity:.28;animation:semangatFloat 8s ease-in-out infinite alternate}
+@keyframes semangatFloat{from{transform:translateY(8px)}to{transform:translateY(-14px)}}
+.semangat-greet{position:relative;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#8FA89B;letter-spacing:.01em}
+.semangat-crescent{display:inline-block;font-size:17px;color:var(--green);line-height:1;animation:semangatPulse 3s ease-in-out infinite;transform-origin:center}
+@keyframes semangatPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.semangat-badge{position:relative;margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.38);color:#FCD34D;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.semangat-badge svg{width:14px;height:14px}
+.semangat-quote{position:relative;text-align:center;padding:16px 2px 4px;transition:opacity .4s ease,transform .4s ease}
+.semangat-quote.exiting{opacity:0;transform:translateY(-8px)}
+.semangat-arab{font-family:"Amiri","Scheherazade New",serif;font-size:28px;line-height:1.9;color:#E8F5EE;text-align:center;margin:0 0 10px;font-weight:400}
+.semangat-text{font-size:15px;line-height:1.6;color:#E8F5EE;text-align:center;margin:0;font-weight:500}
+.semangat-source{font-size:12px;color:rgba(74,222,128,0.72);text-align:center;margin:9px 0 0;font-weight:600;letter-spacing:.02em}
+.semangat-word{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(6px);animation:semangatWordIn .45s ease forwards}
+@keyframes semangatWordIn{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.semangat-word.plain{display:inline;opacity:1;transform:none;filter:none;animation:semangatFade .4s ease}
+@keyframes semangatFade{from{opacity:0}to{opacity:1}}
+.semangat-paused{position:relative;text-align:center;font-size:11.5px;color:#8FA89B;font-weight:600;margin-top:8px;min-height:16px}
+.semangat-head{position:relative;display:flex;align-items:flex-start;gap:10px}
+.semangat-head .semangat-greet{flex:1;padding-top:12px}
+.semangat-nav{display:flex;gap:6px;flex:0 0 auto}
+.semangat-nav-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(74,222,128,0.30);background:rgba(255,255,255,0.06);color:var(--green);display:flex;align-items:center;justify-content:center;padding:0}
+.semangat-nav-btn:active{transform:scale(.92)}
+.semangat-nav-btn svg{width:19px;height:19px}
+.semangat-sapaan{position:relative;font-size:12.5px;color:#8FA89B;font-weight:500;margin-top:8px}
+.semangat-meta{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:11.5px;color:#8FA89B;font-weight:600}
+.semangat-mini-dots{display:inline-flex;gap:5px;align-items:center}
+.semangat-mini-dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.25);font-style:normal}
+.semangat-mini-dots i.on{background:var(--green);transform:scale(1.3)}
+.semangat-progress{position:relative;height:3px;border-radius:99px;background:rgba(255,255,255,0.10);overflow:hidden;margin-top:2px}
+.semangat-progress span{display:block;height:100%;width:0;background:var(--green);border-radius:99px;animation:semangatProgress 7s linear forwards}
+.semangat-progress.paused span{animation-play-state:paused}
+@keyframes semangatProgress{from{width:0}to{width:100%}}
+.semangat-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.semangat-confetti i{position:absolute;top:-8px;width:7px;height:11px;border-radius:2px;opacity:0;animation:semangatConfetti 1.5s ease-out forwards}
+@keyframes semangatConfetti{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(190px) rotate(320deg)}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+  .semangat-particle{display:none}
+  .semangat-crescent{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<nav class="bottom-nav" aria-label="Navigasi utama">
+  <button type="button" data-action="tab" data-tab="beranda" id="nav-beranda">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+    Beranda
+  </button>
+  <button type="button" data-action="tab" data-tab="jadwal" id="nav-jadwal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/></svg>
+    Jadwal
+  </button>
+  <button type="button" data-action="tab" data-tab="progres" id="nav-progres">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>
+    Progres
+  </button>
+  <button type="button" data-action="tab" data-tab="pengaturan" id="nav-pengaturan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
+    Pengaturan
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="sheet-root"></div>
+<input type="file" id="csv-file" class="hidden-file" accept=".csv,text/csv" aria-hidden="true" tabindex="-1" />
+
+<script>
+'use strict';
+/* ================= Util tanggal ================= */
+var NAMA_HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var NAMA_HARI_SINGKAT=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+var NAMA_BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function pad(n){return String(n).padStart(2,'0');}
+function isoOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseISO(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function fmtDMY(d){return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();}
+function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
+function sameDay(a,b){return isoOf(a)===isoOf(b);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function todayDate(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+
+/* ================= State ================= */
+var LS_KEY='tarawih-tracker.v1';
+var SCHEDULE_VERSION=2; /* v2: jadwal digeser — mulai 06/11/2026 dari Juz 1, Juz 1–5 (hari ke-1 s.d. 5) sudah selesai */
+var DEFAULT_SETTINGS={startDate:'2026-11-06',startJuz:1,totalDays:81,pagesPerDay:10,nama:'FIKRI ABI',reminderOn:false,reminderTime:'05:00',lastReminded:''};
+/* Status awal: hari ke-1 s.d. 5 sudah selesai (06/11 Juz 1, 07/11 Juz 2, 09/11 Juz 3, 10/11 Juz 4, 11/11 Juz 5) — total 50 halaman, streak 5 */
+var DEFAULT_RECORDS={1:{done:true,note:''},2:{done:true,note:''},3:{done:true,note:''},4:{done:true,note:''},5:{done:true,note:''}};
+function cloneDefaultRecords(){var o={};for(var k in DEFAULT_RECORDS)o[k]={done:DEFAULT_RECORDS[k].done,note:DEFAULT_RECORDS[k].note};return o;}
+var settings=Object.assign({},DEFAULT_SETTINGS);
+var records=cloneDefaultRecords(); /* day -> {done:bool, note:string} */
+var semangatHistory=[]; /* id kutipan terakhir (maks 10) — aturan rotasi SemangatIslami */
+var semangatKondisiShown=''; /* "tanggal|id" kutipan kondisi grup D yang sudah ditampilkan */
+var migrated=false;
+try{
+  var raw=localStorage.getItem(LS_KEY);
+  if(raw){
+    var parsed=JSON.parse(raw);
+    settings=Object.assign({},DEFAULT_SETTINGS,parsed.settings||{});
+    records=parsed.records||{};
+    if(Array.isArray(parsed.semangatHistory))semangatHistory=parsed.semangatHistory.slice(-10);
+    if(typeof parsed.semangatKondisiShown==='string')semangatKondisiShown=parsed.semangatKondisiShown;
+    if(parsed.scheduleVersion!==SCHEDULE_VERSION){
+      /* Migrasi dari jadwal lama (mulai 12/11/2026 dari Juz 6): tanggal yang sama
+         kini bernomor hari +5, jadi catatan/status lama digeser +5, lalu hari
+         ke-1 s.d. 5 ditandai selesai sebagai Juz 1–5. */
+      var shifted={};
+      Object.keys(records).forEach(function(k){var n=parseInt(k,10);if(!isNaN(n))shifted[n+5]=records[k];});
+      records=shifted;
+      settings.startDate=DEFAULT_SETTINGS.startDate;
+      settings.startJuz=DEFAULT_SETTINGS.startJuz;
+      settings.totalDays=DEFAULT_SETTINGS.totalDays;
+      for(var dnum=1;dnum<=5;dnum++){var prev=records[dnum]||{};records[dnum]={done:true,note:prev.note||''};}
+      migrated=true;
+    }
+  }
+}catch(e){}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({settings:settings,records:records,semangatHistory:semangatHistory,semangatKondisiShown:semangatKondisiShown,scheduleVersion:SCHEDULE_VERSION}));}catch(e){}}
+if(migrated)save();
+
+var ui={tab:'beranda',period:'hari',focus:isoOf(todayDate()),sheetDay:null,confirmReset:false,putaranView:null};
+var schedule=[];
+function startJuzVal(){var j=parseInt(settings.startJuz,10);return (j>=1&&j<=30)?j:1;}
+function maxPutaranVal(){return Math.max(1,Math.ceil((startJuzVal()-1+settings.totalDays)/30));}
+function buildSchedule(){
+  schedule=[];
+  var sj=startJuzVal();
+  var d=parseISO(settings.startDate),day=1,guard=0;
+  while(schedule.length<settings.totalDays&&guard<400){
+    guard++;
+    if(d.getDay()!==0){
+      var offset=(sj-1)+(day-1);
+      var juz=(offset%30)+1;
+      var start=(juz-1)*20+1;
+      schedule.push({
+        day:day,date:new Date(d),key:isoOf(d),dmy:fmtDMY(d),
+        juz:juz,start:start,end:start+settings.pagesPerDay-1,pages:settings.pagesPerDay,
+        putaran:Math.floor(offset/30)+1,nextJuz:(juz%30)+1,
+        urutanStart:(day-1)*settings.pagesPerDay+1,urutanEnd:day*settings.pagesPerDay
+      });
+      day++;
+    }
+    d=addDays(d,1);
+  }
+}
+buildSchedule();
+function rec(day){return records[day]||{done:false,note:''};}
+function isDone(e){return !!rec(e.day).done;}
+function entryByKey(key){for(var i=0;i<schedule.length;i++)if(schedule[i].key===key)return schedule[i];return null;}
+function entryByDay(day){return schedule[day-1]||null;}
+function todayEntry(){return entryByKey(isoOf(todayDate()));}
+function nextEntryAfter(key){for(var i=0;i<schedule.length;i++)if(schedule[i].key>key)return schedule[i];return null;}
+function clampFocus(){
+  if(!schedule.length)return;
+  var first=schedule[0].key,last=schedule[schedule.length-1].key;
+  if(ui.focus<first)ui.focus=first;
+  if(ui.focus>last)ui.focus=last;
+}
+clampFocus();
+
+/* ================= Statistik ================= */
+function stats(){
+  var t=isoOf(todayDate());
+  var done=0,past=0,missed=0;
+  schedule.forEach(function(e){
+    if(isDone(e))done++;
+    if(e.key<t){past++;if(!isDone(e))missed++;}
+  });
+  /* streak: hitung mundur dari entri terakhir yang sudah lewat / hari ini */
+  var streak=0,started=false;
+  for(var i=schedule.length-1;i>=0;i--){
+    var e=schedule[i];
+    if(e.key>t)continue;
+    if(isDone(e)){streak++;started=true;}
+    else{
+      if(e.key===t&&!started)continue; /* hari ini belum selesai: streak belum putus */
+      break;
+    }
+  }
+  var te=todayEntry();
+  var curPutaran=te?te.putaran:(nextEntryAfter(t)?nextEntryAfter(t).putaran:(schedule.length?schedule[schedule.length-1].putaran:1));
+  return{
+    done:done,past:past,missed:missed,streak:streak,
+    totalPages:done*settings.pagesPerDay,
+    pct:schedule.length?Math.round(done/schedule.length*100):0,
+    putaran:curPutaran
+  };
+}
+function weekStartOf(d){var x=new Date(d);var dow=(x.getDay()+6)%7;return addDays(x,-dow);} /* Senin */
+function weekEntries(d){
+  var ws=weekStartOf(d),we=addDays(ws,6),out=[];
+  schedule.forEach(function(e){if(e.date>=ws&&e.date<=we)out.push(e);});
+  return out;
+}
+function weeksGrouped(){
+  var map={},order=[];
+  schedule.forEach(function(e){
+    var k=isoOf(weekStartOf(e.date));
+    if(!map[k]){map[k]={start:weekStartOf(e.date),entries:[]};order.push(k);}
+    map[k].entries.push(e);
+  });
+  return order.map(function(k){return map[k];});
+}
+
+/* ================= Ikon SVG ================= */
+var IC={
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+  checkDraw:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+  chevL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg>',
+  chevR:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 6.5 7-6.5 7"/></svg>',
+  flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2.5 4.6-2.5 7a2.5 2.5 0 0 0 5 0c0-.8-.3-1.5-.8-2.2C15.8 9.3 17 11.4 17 14a5 5 0 0 1-10 0c0-4.5 3.8-6.4 5-11Z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m6.5 8.5 5.5-5.5 5.5 5.5"/><path d="M4 21h16"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>',
+  save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg>'
+};
+
+/* ================= Semangat Islami =================
+   Data kutipan setara berkas quotes.ts pada proyek React:
+   satu array terpusat dengan field id, kategori, arab (opsional),
+   teks, sumber (opsional), kondisi (opsional). Tambah kutipan cukup
+   dengan menambah satu objek di QUOTES_DATA. Total 42 kutipan. */
+var QUOTES_DATA=[
+  /* --- Awal (permintaan pertama): ayat --- */
+  {id:1,kategori:'ayat',arab:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا',teks:'Sesungguhnya bersama kesulitan ada kemudahan.',sumber:'QS. Al-Insyirah: 6'},
+  {id:2,kategori:'ayat',arab:'لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا',teks:'Jangan bersedih, sesungguhnya Allah bersama kita.',sumber:'QS. At-Taubah: 40'},
+  {id:3,kategori:'ayat',arab:'وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا',teks:'Bacalah Al-Qur\u2019an dengan perlahan dan tartil.',sumber:'QS. Al-Muzzammil: 4'},
+  {id:4,kategori:'ayat',arab:'فَاذْكُرُونِي أَذْكُرْكُمْ',teks:'Ingatlah Aku, niscaya Aku mengingat kalian.',sumber:'QS. Al-Baqarah: 152'},
+  /* --- Awal: hadits --- */
+  {id:5,kategori:'hadits',teks:'Sebaik-baik kalian adalah yang belajar Al-Qur\u2019an dan mengajarkannya.',sumber:'HR. Bukhari'},
+  {id:6,kategori:'hadits',teks:'Amalan yang paling dicintai Allah adalah yang terus-menerus walau sedikit.',sumber:'HR. Bukhari & Muslim'},
+  /* --- Awal: motivasi --- */
+  {id:7,kategori:'motivasi',teks:'Satu halaman hari ini adalah cahaya untuk malam-malam Ramadhan.'},
+  {id:8,kategori:'motivasi',teks:'Istiqamah lebih utama daripada semangat sesaat. Lanjutkan, {nama}.'},
+  {id:9,kategori:'motivasi',teks:'Suaramu di mihrab adalah amanah. Siapkan dengan sabar.'},
+  /* --- A. Ayat Al-Qur'an (tambahan) --- */
+  {id:10,kategori:'ayat',arab:'إِنَّ اللَّهَ مَعَ الصَّابِرِينَ',teks:'Sesungguhnya Allah bersama orang-orang yang sabar.',sumber:'QS. Al-Baqarah: 153'},
+  {id:11,kategori:'ayat',arab:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',teks:'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.',sumber:'QS. Ar-Ra\u2019d: 28'},
+  {id:12,kategori:'ayat',arab:'وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ',teks:'Sungguh Kami telah memudahkan Al-Qur\u2019an untuk peringatan, maka adakah yang mau mengambil pelajaran?',sumber:'QS. Al-Qamar: 17'},
+  {id:13,kategori:'ayat',arab:'وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ',teks:'Siapa yang bertawakal kepada Allah, Dia akan mencukupinya.',sumber:'QS. At-Talaq: 3'},
+  {id:14,kategori:'ayat',arab:'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',teks:'Allah tidak membebani seseorang melainkan sesuai kesanggupannya.',sumber:'QS. Al-Baqarah: 286'},
+  {id:15,kategori:'ayat',arab:'فَاسْتَبِقُوا الْخَيْرَاتِ',teks:'Maka berlomba-lombalah dalam kebaikan.',sumber:'QS. Al-Baqarah: 148'},
+  {id:16,kategori:'ayat',arab:'إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ',teks:'Sesungguhnya Al-Qur\u2019an ini memberi petunjuk ke jalan yang paling lurus.',sumber:'QS. Al-Isra: 9'},
+  {id:17,kategori:'ayat',arab:'وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ',teks:'Bersabarlah, sesungguhnya Allah tidak menyia-nyiakan pahala orang yang berbuat baik.',sumber:'QS. Hud: 115'},
+  {id:18,kategori:'ayat',arab:'وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَى',teks:'Kelak Tuhanmu pasti memberimu karunia hingga engkau merasa puas.',sumber:'QS. Ad-Duha: 5'},
+  /* --- B. Hadits (tambahan) --- */
+  {id:19,kategori:'hadits',teks:'Orang yang mahir membaca Al-Qur\u2019an bersama para malaikat yang mulia. Yang membacanya terbata-bata dan merasa berat, baginya dua pahala.',sumber:'HR. Bukhari & Muslim'},
+  {id:20,kategori:'hadits',teks:'Bacalah Al-Qur\u2019an, karena ia akan datang pada hari kiamat sebagai pemberi syafaat bagi pembacanya.',sumber:'HR. Muslim'},
+  {id:21,kategori:'hadits',teks:'Siapa yang membaca satu huruf dari Kitabullah, baginya satu kebaikan, dan satu kebaikan dilipatkan sepuluh kali.',sumber:'HR. Tirmidzi'},
+  {id:22,kategori:'hadits',teks:'Siapa yang menegakkan shalat malam di bulan Ramadhan karena iman dan mengharap pahala, diampuni dosanya yang telah lalu.',sumber:'HR. Bukhari & Muslim'},
+  {id:23,kategori:'hadits',teks:'Sesungguhnya setiap amal tergantung pada niatnya.',sumber:'HR. Bukhari & Muslim'},
+  {id:24,kategori:'hadits',teks:'Bersungguh-sungguhlah pada hal yang bermanfaat bagimu, mintalah pertolongan Allah, dan jangan merasa lemah.',sumber:'HR. Muslim'},
+  {id:25,kategori:'hadits',teks:'Permudahlah, jangan mempersulit. Berilah kabar gembira, jangan membuat orang lari.',sumber:'HR. Bukhari & Muslim'},
+  /* --- C. Motivasi persiapan tarawih (tambahan) --- */
+  {id:26,kategori:'motivasi',teks:'Setiap halaman yang kamu ulang hari ini adalah ketenangan untuk jamaah di belakangmu.'},
+  {id:27,kategori:'motivasi',teks:'Tidak perlu sempurna, yang penting hadir dan terus memperbaiki bacaan.'},
+  {id:28,kategori:'motivasi',teks:'Sepuluh halaman terasa ringan kalau dicicil dengan sabar.'},
+  {id:29,kategori:'motivasi',teks:'Imam yang tenang lahir dari persiapan yang tenang.'},
+  {id:30,kategori:'motivasi',teks:'Hafalan dijaga dengan pengulangan, bukan dengan menunggu mood.'},
+  {id:31,kategori:'motivasi',teks:'Ramadhan datang cepat. Hari ini kamu sedang menyiapkan malam-malam terbaik.'},
+  {id:32,kategori:'motivasi',teks:'Mihrab menunggu suaramu. Jaga makhraj, jaga tartil, jaga niat.'},
+  /* --- D. Streak & kemajuan (kondisi) --- */
+  {id:33,kategori:'kondisi',teks:'Tiga hari berturut-turut. Kebiasaan baik mulai terbentuk.',kondisi:'streak3'},
+  {id:34,kategori:'kondisi',teks:'Sepekan istiqamah. Barakallahu fiik, {nama}.',kondisi:'streak7'},
+  {id:35,kategori:'kondisi',teks:'Dua pekan penuh. Ini sudah jadi bagian dari hidupmu.',kondisi:'streak14'},
+  {id:36,kategori:'kondisi',teks:'Satu putaran khatam persiapan. Alhamdulillah, lanjut putaran berikutnya.',kondisi:'putaranSelesai'},
+  {id:37,kategori:'kondisi',teks:'Tidak apa-apa tertinggal sehari. Mulai lagi hari ini, pelan-pelan saja.',kondisi:'terlewat1'},
+  {id:38,kategori:'kondisi',teks:'Pintu kembali selalu terbuka. Satu halaman dulu, yuk.',kondisi:'terlewat3'},
+  /* --- E. Sapaan berdasarkan waktu --- */
+  {id:39,kategori:'waktu',teks:'Selamat pagi. Awali hari dengan Al-Qur\u2019an.',kondisi:'pagi'},
+  {id:40,kategori:'waktu',teks:'Sudahkah kamu mengulang halaman hari ini?',kondisi:'siang'},
+  {id:41,kategori:'waktu',teks:'Selamat malam. Waktu yang baik untuk muraja\u2019ah.',kondisi:'malam'},
+  {id:42,kategori:'waktu',teks:'Tahajud dan Al-Qur\u2019an, teman terbaik sepertiga malam terakhir.',kondisi:'larut'}
+];
+var SEMANGAT_INTERVAL=7000;
+var SEMANGAT_POOL=QUOTES_DATA.filter(function(q){return q.kategori==='ayat'||q.kategori==='hadits'||q.kategori==='motivasi';});
+var KATEGORI_LABEL={ayat:'Ayat Al-Qur\u2019an',hadits:'Hadits',motivasi:'Motivasi',kondisi:'Pencapaian',waktu:'Sapaan'};
+var semangatState={currentId:null,timer:null,paused:false,confettiFor:'',touchX:null,holdTimer:null,transitioning:false};
+function semangatRM(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
+function semangatNama(){return (settings.nama&&String(settings.nama).trim())?String(settings.nama).trim():'FIKRI ABI';}
+function semangatById(id){for(var i=0;i<QUOTES_DATA.length;i++)if(QUOTES_DATA[i].id===id)return QUOTES_DATA[i];return null;}
+function semangatTodayDone(){var te=todayEntry();return te?isDone(te):false;}
+function semangatSapaanWaktu(){
+  var h=new Date().getHours(),id=42;
+  if(h>=4&&h<11)id=39;else if(h>=11&&h<18)id=40;else if(h>=18&&h<23)id=41;else id=42;
+  var q=semangatById(id);return q?q.teks:'';
+}
+function semangatPushHistory(id){
+  if(semangatHistory[semangatHistory.length-1]===id)return;
+  semangatHistory.push(id);
+  while(semangatHistory.length>10)semangatHistory.shift();
+  save();
+}
+function semangatKondisiQuote(st){
+  if(!st)return null;
+  /* Putaran selesai: entri selesai terakhir adalah penutup putarannya dan seluruh putaran itu selesai */
+  var lastDone=null,i,e;
+  for(i=0;i<schedule.length;i++)if(isDone(schedule[i]))lastDone=schedule[i];
+  if(lastDone){
+    var putEntries=schedule.filter(function(x){return x.putaran===lastDone.putaran;});
+    var isLastOfPut=putEntries[putEntries.length-1]===lastDone;
+    var allDone=putEntries.length>0&&putEntries.every(isDone);
+    if(isLastOfPut&&allDone)return semangatById(36);
+  }
+  if(st.streak>=14)return semangatById(35);
+  if(st.streak>=7)return semangatById(34);
+  if(st.streak>=3)return semangatById(33);
+  if(st.missed>=3)return semangatById(38);
+  if(st.missed>=1)return semangatById(37);
+  return null;
+}
+function semangatPickBalanced(){
+  /* Bobot seimbang: pilih kategori ayat/hadits/motivasi secara acak merata,
+     lalu kutipan acak di dalamnya yang tidak ada di 10 riwayat terakhir. */
+  var cats=['ayat','hadits','motivasi'];
+  for(var attempt=0;attempt<3;attempt++){
+    var shuffled=cats.slice().sort(function(){return Math.random()-0.5;});
+    for(var ci=0;ci<shuffled.length;ci++){
+      var cand=SEMANGAT_POOL.filter(function(q){return q.kategori===shuffled[ci]&&q.id!==semangatState.currentId&&semangatHistory.indexOf(q.id)<0;});
+      if(cand.length)return cand[Math.floor(Math.random()*cand.length)];
+    }
+    /* Semua kandidat masuk riwayat: longgarkan riwayat (sisakan kutipan saat ini) */
+    semangatHistory=semangatState.currentId?[semangatState.currentId]:[];
+  }
+  return SEMANGAT_POOL[Math.floor(Math.random()*SEMANGAT_POOL.length)];
+}
+function semangatQuoteObj(){
+  if(semangatTodayDone())return {id:0,kategori:'kondisi',teks:'Alhamdulillah, target hari ini selesai. Barakallahu fiik, '+semangatNama()+'.',syukur:true};
+  var q=semangatById(semangatState.currentId);
+  return q||SEMANGAT_POOL[0];
+}
+function semangatResolveInitial(st){
+  if(semangatTodayDone())return;
+  if(semangatState.currentId&&semangatById(semangatState.currentId))return;
+  var kq=semangatKondisiQuote(st);
+  var stamp=isoOf(todayDate())+'|'+(kq?kq.id:'');
+  if(kq&&semangatKondisiShown!==stamp){
+    semangatState.currentId=kq.id;
+    semangatKondisiShown=stamp;
+    semangatPushHistory(kq.id);
+    return;
+  }
+  var pick=semangatPickBalanced();
+  semangatState.currentId=pick.id;
+  semangatPushHistory(pick.id);
+}
+function staggerText(text){
+  var rm=semangatRM();
+  var words=String(text).split(/\s+/).filter(Boolean);
+  return words.map(function(w,i){
+    if(rm)return '<span class="semangat-word plain">'+esc(w)+'</span>';
+    return '<span class="semangat-word" style="animation-delay:'+(i*60)+'ms">'+esc(w)+'</span>';
+  }).join(' ');
+}
+function semangatQuoteHTML(){
+  var q=semangatQuoteObj();
+  var text=String(q.teks||'').replace('{nama}',semangatNama());
+  var h='';
+  if(q.arab)h+='<p class="semangat-arab" dir="rtl" lang="ar">'+staggerText(q.arab)+'</p>';
+  h+='<p class="semangat-text">'+staggerText(text)+'</p>';
+  if(q.sumber)h+='<p class="semangat-source">'+esc(q.sumber)+'</p>';
+  return h;
+}
+function semangatMetaHTML(){
+  if(semangatTodayDone())return 'Syukur hari ini';
+  var q=semangatQuoteObj();
+  var poolIdx=-1;
+  for(var i=0;i<SEMANGAT_POOL.length;i++)if(SEMANGAT_POOL[i].id===q.id)poolIdx=i;
+  var label=(KATEGORI_LABEL[q.kategori]||q.kategori)+(poolIdx>=0?' · '+(poolIdx+1)+' dari '+SEMANGAT_POOL.length:'');
+  var dots='';
+  for(var d=0;d<7;d++)dots+='<i class="'+(poolIdx>=0&&d===(poolIdx%7)?'on':'')+'"></i>';
+  return '<span>'+esc(label)+'</span><span class="semangat-mini-dots" aria-hidden="true">'+dots+'</span>';
+}
+function semangatParticlesHTML(){
+  if(semangatRM())return '';
+  var dots=[[8,18,4],[18,68,3],[30,28,3],[46,78,4],[58,16,3],[70,62,4],[82,30,3],[90,74,3],[14,42,2],[64,44,2],[38,54,2],[86,52,3]];
+  return dots.map(function(p,i){
+    return '<span class="semangat-particle" style="left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'px;height:'+p[2]+'px;animation-duration:'+(7+i*0.7)+'s;animation-delay:'+(i*0.4)+'s"></span>';
+  }).join('');
+}
+function semangatCardHTML(st){
+  semangatResolveInitial(st);
+  var nama=semangatNama();
+  var doneToday=semangatTodayDone();
+  var h='<section class="semangat-card" id="semangat-card" aria-label="Kata penyemangat islami">';
+  h+='<div class="semangat-glow" aria-hidden="true"></div><div class="semangat-particles" aria-hidden="true">'+semangatParticlesHTML()+'</div><div class="semangat-confetti" id="semangat-confetti" aria-hidden="true"></div>';
+  h+='<div class="semangat-head"><div class="semangat-greet"><span class="semangat-crescent" aria-hidden="true">☪</span><span>Semangat, '+esc(nama)+'</span></div>';
+  if(!doneToday)h+='<div class="semangat-nav"><button type="button" class="semangat-nav-btn" data-semangat-nav="-1" aria-label="Kutipan sebelumnya">'+IC.chevL+'</button><button type="button" class="semangat-nav-btn" data-semangat-nav="1" aria-label="Kutipan berikutnya">'+IC.chevR+'</button></div>';
+  h+='</div>';
+  h+='<div class="semangat-sapaan">'+esc(semangatSapaanWaktu())+'</div>';
+  if(st&&st.streak>=7)h+='<div><span class="semangat-badge">'+IC.flame+esc(st.streak)+' hari istiqamah</span></div>';
+  h+='<div class="semangat-quote" id="semangat-quote" aria-live="polite">'+semangatQuoteHTML()+'</div>';
+  h+='<div class="semangat-paused" id="semangat-paused" aria-hidden="true"></div>';
+  h+='<div class="semangat-meta" id="semangat-meta">'+semangatMetaHTML()+'</div>';
+  if(!doneToday)h+='<div class="semangat-progress" id="semangat-progress"><span id="semangat-progress-bar"></span></div>';
+  h+='</section>';
+  return h;
+}
+function semangatSetProgress(){
+  var wrap=document.getElementById('semangat-progress');
+  if(!wrap)return;
+  var old=document.getElementById('semangat-progress-bar');
+  var span=document.createElement('span');span.id='semangat-progress-bar';
+  span.style.animationDuration=SEMANGAT_INTERVAL+'ms';
+  if(semangatState.paused)wrap.classList.add('paused');else wrap.classList.remove('paused');
+  if(old)wrap.replaceChild(span,old);else wrap.appendChild(span);
+}
+function semangatConfetti(){
+  var box=document.getElementById('semangat-confetti');
+  if(!box||semangatRM())return;
+  var tk=isoOf(todayDate());
+  if(semangatState.confettiFor===tk)return;
+  semangatState.confettiFor=tk;
+  var colors=['#4ADE80','#86EFAC','#2DD4BF','#22C55E','#BBF7D0'];
+  var html='';
+  for(var i=0;i<22;i++){
+    var left=(4+Math.random()*92).toFixed(1),delay=(Math.random()*0.35).toFixed(2),bg=colors[i%colors.length],rot=Math.floor(Math.random()*180);
+    html+='<i style="left:'+left+'%;background:'+bg+';animation-delay:'+delay+'s;transform:rotate('+rot+'deg)"></i>';
+  }
+  box.innerHTML=html;
+  setTimeout(function(){if(box)box.innerHTML='';},2400);
+}
+function semangatShow(id){
+  if(semangatTodayDone()||semangatState.transitioning)return;
+  var qEl=document.getElementById('semangat-quote');
+  if(!qEl){semangatState.currentId=id;semangatPushHistory(id);return;}
+  semangatState.transitioning=true;
+  var apply=function(){
+    semangatState.currentId=id;
+    semangatPushHistory(id);
+    qEl.innerHTML=semangatQuoteHTML();
+    qEl.classList.remove('exiting');
+    var meta=document.getElementById('semangat-meta');
+    if(meta)meta.innerHTML=semangatMetaHTML();
+    semangatSetProgress();
+    semangatState.transitioning=false;
+    semangatRestartTimer();
+  };
+  if(semangatRM()){apply();return;}
+  qEl.classList.add('exiting');
+  setTimeout(apply,400);
+}
+function semangatAutoNext(){
+  var pick=semangatPickBalanced();
+  if(pick)semangatShow(pick.id);
+}
+function semangatStep(dir){
+  var q=semangatQuoteObj();
+  var idx=-1,i;
+  for(i=0;i<SEMANGAT_POOL.length;i++)if(SEMANGAT_POOL[i].id===q.id)idx=i;
+  if(idx<0){semangatAutoNext();return;}
+  var next=SEMANGAT_POOL[(idx+dir+SEMANGAT_POOL.length)%SEMANGAT_POOL.length];
+  semangatShow(next.id);
+}
+function semangatRestartTimer(){
+  if(semangatState.timer){clearInterval(semangatState.timer);semangatState.timer=null;}
+  if(semangatTodayDone()||semangatState.paused)return;
+  semangatState.timer=setInterval(function(){
+    if(semangatState.paused||document.hidden)return;
+    semangatAutoNext();
+  },SEMANGAT_INTERVAL);
+}
+function semangatSetPaused(p){
+  semangatState.paused=p;
+  var lbl=document.getElementById('semangat-paused');
+  if(lbl)lbl.textContent=p?'Jeda — lepaskan untuk melanjutkan':'';
+  var wrap=document.getElementById('semangat-progress');
+  if(wrap){if(p)wrap.classList.add('paused');else wrap.classList.remove('paused');}
+  if(p){if(semangatState.timer){clearInterval(semangatState.timer);semangatState.timer=null;}}
+  else {semangatSetProgress();semangatRestartTimer();}
+}
+function initSemangat(){
+  var card=document.getElementById('semangat-card');
+  if(semangatState.timer){clearInterval(semangatState.timer);semangatState.timer=null;}
+  if(!card)return;
+  semangatSetProgress();
+  if(semangatTodayDone()){semangatConfetti();return;}
+  semangatRestartTimer();
+  card.addEventListener('click',function(ev){
+    var b=ev.target.closest?ev.target.closest('[data-semangat-nav]'):null;
+    if(!b)return;
+    ev.stopPropagation();
+    semangatStep(+b.getAttribute('data-semangat-nav'));
+  });
+  card.addEventListener('touchstart',function(ev){if(ev.touches&&ev.touches[0])semangatState.touchX=ev.touches[0].clientX;},{passive:true});
+  card.addEventListener('touchend',function(ev){
+    if(semangatState.touchX==null||!ev.changedTouches||!ev.changedTouches[0])return;
+    var dx=ev.changedTouches[0].clientX-semangatState.touchX;
+    semangatState.touchX=null;
+    if(Math.abs(dx)>42)semangatStep(dx<0?1:-1);
+  },{passive:true});
+  card.addEventListener('pointerdown',function(ev){
+    if(ev.target.closest&&ev.target.closest('.semangat-nav-btn'))return;
+    if(semangatState.holdTimer)clearTimeout(semangatState.holdTimer);
+    semangatState.holdTimer=setTimeout(function(){semangatSetPaused(true);},280);
+  });
+  var release=function(){
+    if(semangatState.holdTimer){clearTimeout(semangatState.holdTimer);semangatState.holdTimer=null;}
+    if(semangatState.paused)semangatSetPaused(false);
+  };
+  card.addEventListener('pointerup',release);
+  card.addEventListener('pointercancel',release);
+  card.addEventListener('pointerleave',release);
+}
+
+/* ================= Komponen ================= */
+function pillHTML(e){
+  var t=isoOf(todayDate());
+  if(isDone(e))return '<span class="pill done">'+IC.check+'Selesai</span>';
+  if(e.key<t)return '<span class="pill todo">'+IC.x+'Belum selesai</span>';
+  if(e.key===t)return '<span class="pill todo">'+IC.x+'Belum selesai</span>';
+  return '<span class="pill future">Mendatang</span>';
+}
+function dayRowHTML(e){
+  var t=isoOf(todayDate());
+  return '<button type="button" class="day-row'+(e.key===t?' today':'')+'" data-action="open-day" data-day="'+e.day+'" aria-label="Hari ke-'+e.day+', Juz '+e.juz+', halaman '+e.start+' sampai '+e.end+', '+(isDone(e)?'selesai':'belum selesai')+'">'
+    +'<span class="d-num"><b>'+e.date.getDate()+'</b><i>'+NAMA_HARI_SINGKAT[e.date.getDay()]+'</i></span>'
+    +'<span class="d-main"><b>Juz '+e.juz+' · Hal. '+e.start+'–'+e.end+'</b><span>Hari ke-'+e.day+' · '+e.dmy+(rec(e.day).note?' · Ada catatan':'')+'</span></span>'
+    +pillHTML(e)+'</button>';
+}
+function periodLabel(){
+  var f=parseISO(ui.focus);
+  if(ui.period==='hari')return {main:NAMA_HARI[f.getDay()]+', '+f.getDate()+' '+NAMA_BULAN[f.getMonth()]+' '+f.getFullYear(),sub:'Hari ke-'+(entryByKey(ui.focus)?entryByKey(ui.focus).day:'—')+' dari '+settings.totalDays+' hari persiapan'};
+  if(ui.period==='minggu'){
+    var ws=weekStartOf(f),we=addDays(ws,6);
+    return {main:ws.getDate()+' '+NAMA_BULAN[ws.getMonth()].slice(0,3)+' – '+we.getDate()+' '+NAMA_BULAN[we.getMonth()].slice(0,3)+' '+we.getFullYear(),sub:'Senin – Minggu · Minggu ini '+(weekEntries(f).length)+' hari persiapan'};
+  }
+  return {main:NAMA_BULAN[f.getMonth()]+' '+f.getFullYear(),sub:'Kalender bulan '+NAMA_BULAN[f.getMonth()]};
+}
+function topbarHTML(title,sub){
+  var lbl=periodLabel();
+  return '<div class="topbar">'
+    +'<h1 class="page-title">'+esc(title)+'</h1>'
+    +(sub?'<p class="page-sub">'+esc(sub)+'</p>':'')
+    +'<div class="seg" role="tablist" aria-label="Rentang tampilan">'
+    +'<button type="button" role="tab" data-action="period" data-period="hari" aria-selected="'+(ui.period==='hari')+'">Hari</button>'
+    +'<button type="button" role="tab" data-action="period" data-period="minggu" aria-selected="'+(ui.period==='minggu')+'">Minggu</button>'
+    +'<button type="button" role="tab" data-action="period" data-period="bulan" aria-selected="'+(ui.period==='bulan')+'">Bulan</button>'
+    +'</div>'
+    +'<div class="datenav">'
+    +'<button type="button" class="nav-arrow" data-action="step" data-dir="-1" aria-label="Sebelumnya">'+IC.chevL+'</button>'
+    +'<div class="lbl">'+esc(lbl.main)+'<small>'+esc(lbl.sub)+'</small></div>'
+    +'<button type="button" class="nav-arrow" data-action="step" data-dir="1" aria-label="Berikutnya">'+IC.chevR+'</button>'
+    +'</div></div>';
+}
+function sparklineSVG(){
+  var t=isoOf(todayDate()),pts=[],cum=0,seen=[];
+  schedule.forEach(function(e){if(e.key<=t)seen.push(e);});
+  var last=seen.slice(-14);
+  if(last.length<2)return '';
+  var base=stats().totalPages-last.filter(function(e){return isDone(e);}).length*settings.pagesPerDay;
+  cum=base;
+  last.forEach(function(e,i){if(isDone(e))cum+=settings.pagesPerDay;pts.push((i/(last.length-1)*100).toFixed(1)+','+(30-(cum/Math.max(1,stats().totalPages))*26-2).toFixed(1));});
+  return '<svg class="spark" width="100%" height="32" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts.join(' ')+'" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function weekBarsHTML(anchorDate){
+  var ws=weekStartOf(anchorDate),t=isoOf(todayDate());
+  var cols='';
+  for(var i=0;i<6;i++){
+    var d=addDays(ws,i),e=entryByKey(isoOf(d));
+    var h=e?Math.max(10,Math.round(e.pages/60*100)):4;
+    var val=e?e.pages:0;
+    cols+='<div class="bar-col"><span class="bar-val">'+(e?val+' hlm':'—')+'</span>'
+      +'<div class="bar'+(e&&isDone(e)?' done':'')+(e&&e.key===t?' today':'')+'" style="height:'+(e?h:6)+'%"></div>'
+      +'<span class="bar-lbl'+(e&&e.key===t?' today':'')+'">'+NAMA_HARI_SINGKAT[d.getDay()]+' '+d.getDate()+'</span></div>';
+  }
+  return '<div class="chart-wrap" role="img" aria-label="Grafik halaman per hari dalam seminggu">'+cols+'</div>'
+    +'<div class="chart-legend"><span><i style="background:#4ADE80"></i>Sudah dibaca</span><span><i style="background:rgba(255,255,255,0.25)"></i>Belum dibaca</span><span><i style="background:transparent;border:2px solid #4ADE80"></i>Hari ini</span></div>';
+}
+
+/* ================= Halaman: Beranda ================= */
+function renderBeranda(){
+  var st=stats(),t=isoOf(todayDate());
+  var focusEntry=entryByKey(ui.focus);
+  var focusDate=parseISO(ui.focus);
+  var isSunday=focusDate.getDay()===0;
+  var html=topbarHTML('Tarawih Tracker','Persiapan hafalan imam tarawih');
+
+  /* --- Kartu target --- */
+  if(isSunday){
+    var nx=nextEntryAfter(ui.focus);
+    html+='<section class="hero"><span class="badge-libur">'+IC.moon+' Hari libur persiapan</span>'
+      +'<div class="hero-title">Minggu, Istirahat</div>'
+      +'<p class="hero-meta">Hari Minggu tidak dihitung sebagai hari persiapan. '+(nx?'Target berikutnya: <b>Juz '+nx.juz+' · Hal. '+nx.start+'–'+nx.end+'</b> pada '+NAMA_HARI[nx.date.getDay()]+', '+nx.dmy+'.':'Jadwal persiapan sudah selesai.')+'</p>'
+      +'<svg class="wave" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C60 14 120 52 200 32 C280 12 340 46 400 26 L400 56 L0 56 Z" fill="rgba(255,255,255,0.10)"/><path d="M0 44 C70 26 140 56 220 40 C300 24 350 50 400 38 L400 56 L0 56 Z" fill="rgba(74,222,128,0.20)"/></svg></section>';
+    if(nx){
+      html+='<button type="button" class="btn '+(isDone(nx)?'btn-primary is-done check-pop':'btn-primary')+'" data-action="toggle-done" data-day="'+nx.day+'">'
+        +(isDone(nx)?IC.checkDraw+'Sudah Selesai — Hari ke-'+nx.day:IC.check+'Tandai Selesai — Hari ke-'+nx.day)+'</button><div style="height:16px"></div>';
+    }
+  }else if(focusEntry){
+    var e=focusEntry,done=isDone(e);
+    var label=e.key===t?'Target Hari Ini':(e.key<t?'Target · Sudah Lewat':'Target · Mendatang');
+    html+='<section class="hero'+(done?' done-state':'')+'"><span class="label">'+label+' · Hari ke-'+e.day+'</span>'
+      +'<div class="hero-title">Juz '+e.juz+' · Hal. '+e.start+'–'+e.end+'</div>'
+      +'<p class="hero-meta">'+NAMA_HARI[e.date.getDay()]+', '+e.dmy+' · '+e.pages+' halaman · Putaran '+e.putaran+' · Berikutnya Juz '+e.nextJuz+'</p>'
+      +'<div class="hero-foot"><div class="hero-pct">'+st.pct+'%<small>dari total persiapan</small></div>'
+      +(done?'<span class="pill done" style="font-size:13px;padding:8px 14px">'+IC.check+'Selesai</span>':'<span class="pill todo" style="font-size:13px;padding:8px 14px">'+IC.x+'Belum selesai</span>')
+      +'</div>'
+      +'<svg class="wave" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C60 14 120 52 200 32 C280 12 340 46 400 26 L400 56 L0 56 Z" fill="rgba(255,255,255,0.10)"/><path d="M0 44 C70 26 140 56 220 40 C300 24 350 50 400 38 L400 56 L0 56 Z" fill="rgba(74,222,128,0.22)"/></svg></section>'
+      +'<button type="button" class="btn '+(done?'btn-primary is-done check-pop':'btn-primary')+'" data-action="toggle-done" data-day="'+e.day+'" aria-pressed="'+done+'">'
+      +(done?IC.checkDraw+'Sudah Selesai — Ketuk untuk Batalkan':IC.check+'Tandai Selesai')+'</button><div style="height:16px"></div>';
+  }else{
+    html+='<section class="card"><h3>Tidak ada jadwal</h3><p class="hint">Tanggal ini di luar rentang jadwal persiapan.</p></section>';
+  }
+
+  html+=semangatCardHTML(st);
+
+  /* --- Metrik --- */
+  var te=todayEntry()||nextEntryAfter(t)||schedule[schedule.length-1];
+  html+='<div class="metrics">'
+    +'<div class="metric"><div class="m-top">'+IC.cal+'<span>Hari Persiapan</span></div><div class="m-val">'+(te?te.day:0)+' <small>/ '+settings.totalDays+'</small></div><div class="m-sub">hari menuju Ramadhan</div></div>'
+    +'<div class="metric"><div class="m-top">'+IC.flame+'<span>Streak</span></div><div class="m-val">'+st.streak+' <small>hari</small></div><div class="m-sub">berturut-turut selesai</div></div>'
+    +'<div class="metric"><div class="m-top">'+IC.book+'<span>Halaman Terbaca</span></div><div class="m-val">'+st.totalPages+' <small>hlm</small></div><div class="m-sub">dari '+(settings.totalDays*settings.pagesPerDay)+' halaman target</div>'+sparklineSVG()+'</div>'
+    +'<div class="metric"><div class="m-top">'+IC.layers+'<span>Putaran Juz</span></div><div class="m-val">Ke-'+st.putaran+'</div><div class="m-sub">dari '+maxPutaranVal()+' putaran direncanakan</div></div>'
+    +'</div>';
+
+  /* --- Besok --- */
+  var base=focusEntry||nextEntryAfter(ui.focus);
+  var besok=base?entryByDay(base.day+1):null;
+  if(besok){
+    html+='<section class="card"><span class="label">Besok · Hari ke-'+besok.day+'</span><div class="next-card" style="margin-top:12px"><span class="nc-ic">'+IC.moon+'</span><div><b>Juz '+besok.juz+' · Hal. '+besok.start+'–'+besok.end+'</b><span>'+NAMA_HARI[besok.date.getDay()]+', '+besok.dmy+' · '+besok.pages+' halaman · Putaran '+besok.putaran+'</span></div></div></section>';
+  }
+
+  /* --- Daftar sesuai rentang --- */
+  if(ui.period==='minggu'){
+    var we=weekEntries(focusDate);
+    html+='<section class="card"><h3>Jadwal Minggu Ini</h3><p class="hint">Ketuk hari untuk detail dan catatan.</p><div class="day-list">'
+      +(we.length?we.map(dayRowHTML).join(''):'<p class="empty-note">Tidak ada hari persiapan pada minggu ini.</p>')+'</div></section>';
+  }else if(ui.period==='bulan'){
+    var bm=schedule.filter(function(x){return x.date.getMonth()===focusDate.getMonth()&&x.date.getFullYear()===focusDate.getFullYear();});
+    html+='<section class="card"><h3>Jadwal Bulan '+NAMA_BULAN[focusDate.getMonth()]+'</h3><p class="hint">'+bm.length+' hari persiapan bulan ini. Ketuk hari untuk detail.</p><div class="day-list">'
+      +(bm.length?bm.map(dayRowHTML).join(''):'<p class="empty-note">Tidak ada hari persiapan pada bulan ini.</p>')+'</div></section>';
+  }
+  return html;
+}
+
+/* ================= Halaman: Jadwal ================= */
+function renderJadwal(){
+  var focusDate=parseISO(ui.focus),t=isoOf(todayDate());
+  var html=topbarHTML('Jadwal','Semua hari persiapan · Minggu libur');
+  html+='<section class="card"><h3>Aktivitas Halaman</h3><p class="hint">Jumlah halaman per hari pada minggu dari tanggal terpilih.</p>'+weekBarsHTML(focusDate)+'</section>';
+
+  if(ui.period==='hari'){
+    var e=entryByKey(ui.focus);
+    if(parseISO(ui.focus).getDay()===0){
+      html+='<section class="card"><h3>Hari Libur Persiapan</h3><p class="hint">Hari Minggu tidak dihitung. Pilih hari lain atau lanjutkan ke hari persiapan berikutnya.</p></section>';
+    }else if(e){
+      html+='<section class="card"><span class="label">Detail Hari</span><div style="height:12px"></div>'+dayRowHTML(e)
+        +'<div class="kv" style="margin-top:10px"><span>Urutan halaman</span><b>'+e.urutanStart+'–'+e.urutanEnd+'</b></div>'
+        +'<div class="kv"><span>Juz berikutnya</span><b>Juz '+e.nextJuz+'</b></div>'
+        +'<div class="kv"><span>Catatan</span><b>'+(rec(e.day).note?esc(rec(e.day).note):'—')+'</b></div></section>';
+    }else{
+      html+='<section class="card"><h3>Di Luar Jadwal</h3><p class="hint">Tanggal ini tidak termasuk dalam '+settings.totalDays+' hari persiapan.</p></section>';
+    }
+  }else if(ui.period==='minggu'){
+    var we=weekEntries(focusDate);
+    html+='<section class="card"><h3>Daftar Minggu Ini</h3><p class="hint">'+we.length+' hari persiapan · ketuk untuk detail dan catatan.</p><div class="day-list">'
+      +(we.length?we.map(dayRowHTML).join(''):'<p class="empty-note">Tidak ada hari persiapan pada minggu ini.</p>')+'</div></section>';
+  }else{
+    /* Bulan: kalender */
+    var y=focusDate.getFullYear(),m=focusDate.getMonth();
+    var first=new Date(y,m,1),startOffset=(first.getDay()+6)%7,daysInMonth=new Date(y,m+1,0).getDate();
+    var cells='';
+    for(var i=0;i<startOffset;i++)cells+='<div class="cal-cell empty"></div>';
+    for(var dnum=1;dnum<=daysInMonth;dnum++){
+      var d=new Date(y,m,dnum),key=isoOf(d),en=entryByKey(key);
+      if(en){
+        var cls=isDone(en)?'done':(key<t?'missed':'');
+        cells+='<button type="button" class="cal-cell prep '+cls+(key===t?' today':'')+'" data-action="open-day" data-day="'+en.day+'" aria-label="Hari ke-'+en.day+', Juz '+en.juz+', '+(isDone(en)?'selesai':'belum selesai')+'"><b>'+dnum+'</b><small>Juz '+en.juz+'<br>'+en.start+'–'+en.end+'</small><span class="cdot" style="background:'+(isDone(en)?'#4ADE80':(key<t?'#FBBF24':'rgba(255,255,255,0.3)'))+'"></span></button>';
+      }else if(d.getDay()===0){
+        cells+='<div class="cal-cell sunday"><b>'+dnum+'</b><small>Libur</small></div>';
+      }else{
+        cells+='<div class="cal-cell"><b>'+dnum+'</b></div>';
+      }
+    }
+    html+='<section class="card"><h3>Kalender '+NAMA_BULAN[m]+' '+y+'</h3><p class="hint">Hijau = selesai · Kuning = terlewat · Ketuk tanggal persiapan untuk detail.</p>'
+      +'<div class="cal-head"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>'
+      +'<div class="cal-grid">'+cells+'</div></section>';
+    var bm=schedule.filter(function(x){return x.date.getMonth()===m&&x.date.getFullYear()===y;});
+    html+='<section class="card"><h3>Daftar Bulan '+NAMA_BULAN[m]+'</h3><p class="hint">'+bm.length+' hari persiapan.</p><div class="day-list">'
+      +(bm.length?bm.map(dayRowHTML).join(''):'<p class="empty-note">Tidak ada hari persiapan pada bulan ini.</p>')+'</div></section>';
+  }
+  return html;
+}
+
+/* ================= Halaman: Progres ================= */
+function renderProgres(){
+  var st=stats(),t=isoOf(todayDate());
+  var html=topbarHTML('Progres','Ringkasan keseluruhan persiapan');
+  var C=2*Math.PI*64;
+  var off=C-(st.pct/100)*C;
+  html+='<section class="card"><div class="ring-wrap"><div class="ring-box">'
+    +'<svg width="148" height="148" viewBox="0 0 148 148" role="img" aria-label="Progres total '+st.pct+' persen"><circle class="ring-bg" cx="74" cy="74" r="64" fill="none" stroke-width="11"/><circle class="ring-fg" cx="74" cy="74" r="64" fill="none" stroke-width="11" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>'
+    +'<div class="ring-center"><b>'+st.pct+'%</b><span>Selesai</span></div></div>'
+    +'<div class="ring-stats">'
+    +'<div class="rs"><span>Hari selesai</span><b>'+st.done+' hari</b></div>'
+    +'<div class="rs"><span>Hari terlewat</span><b>'+st.missed+' hari</b></div>'
+    +'<div class="rs"><span>Halaman terbaca</span><b>'+st.totalPages+' hlm</b></div>'
+    +'<div class="rs"><span>Streak</span><b>'+st.streak+' hari</b></div>'
+    +'</div></div></section>';
+
+  /* Grafik per minggu */
+  var weeks=weeksGrouped();
+  var maxDone=1;
+  var wdata=weeks.map(function(w){
+    var donePages=w.entries.filter(isDone).length*settings.pagesPerDay;
+    if(donePages>maxDone)maxDone=donePages;
+    return {start:w.start,donePages:donePages,total:w.entries.length*settings.pagesPerDay,doneDays:w.entries.filter(isDone).length,totalDays:w.entries.length};
+  });
+  var bars=wdata.map(function(w,i){
+    var h=Math.max(5,Math.round(w.donePages/maxDone*100));
+    var isCur=isoOf(weekStartOf(todayDate()))===isoOf(w.start);
+    return '<div class="bar-col"><span class="bar-val">'+w.donePages+'</span><div class="bar'+(w.donePages>0?' done':'')+(isCur?' today':'')+'" style="height:'+h+'%"></div><span class="bar-lbl'+(isCur?' today':'')+'">'+(i+1)+'</span></div>';
+  }).join('');
+  var totalWeeks=wdata.length||1;
+  var avg=Math.round(wdata.reduce(function(a,w){return a+w.donePages;},0)/totalWeeks);
+  html+='<section class="card"><h3>Kemajuan per Minggu</h3><p class="hint">Halaman selesai per minggu (angka di bawah = minggu ke-) · rata-rata '+avg+' halaman/minggu.</p><div class="chart-wrap" role="img" aria-label="Grafik halaman selesai per minggu, rata-rata '+avg+' halaman">'+bars+'</div>'
+    +'<div class="chart-legend"><span><i style="background:#4ADE80"></i>Halaman selesai</span><span><i style="background:transparent;border:2px solid #4ADE80"></i>Minggu ini</span></div></section>';
+
+  html+='<div class="stat-strip">'
+    +'<div class="metric"><div class="m-top">'+IC.check+'<span>Selesai</span></div><div class="m-val">'+st.done+'</div><div class="m-sub">hari</div></div>'
+    +'<div class="metric"><div class="m-top">'+IC.x+'<span>Terlewat</span></div><div class="m-val">'+st.missed+'</div><div class="m-sub">hari lewat</div></div>'
+    +'<div class="metric"><div class="m-top">'+IC.book+'<span>Rata-rata</span></div><div class="m-val">'+avg+'</div><div class="m-sub">hlm / minggu</div></div>'
+    +'</div>';
+
+  /* Grid 30 juz per putaran */
+  var maxPutaran=maxPutaranVal();
+  if(ui.putaranView==null||ui.putaranView>maxPutaran)ui.putaranView=st.putaran;
+  var cells='';
+  for(var j=1;j<=30;j++){
+    var en=null;
+    for(var si=0;si<schedule.length;si++){if(schedule[si].juz===j&&schedule[si].putaran===ui.putaranView){en=schedule[si];break;}}
+    var done=en&&isDone(en);
+    var isToday=en&&en.key===t;
+    if(en){
+      cells+='<button type="button" class="juz-cell'+(done?' done':'')+(isToday?' today':'')+'" data-action="open-day" data-day="'+en.day+'" aria-label="Juz '+j+', putaran '+ui.putaranView+', '+(done?'selesai':'belum selesai')+'"><b>'+j+'</b><span>'+(done?'Selesai':'Belum')+'</span></button>';
+    }else{
+      cells+='<div class="juz-cell" aria-hidden="true"><b>'+j+'</b><span>—</span></div>';
+    }
+  }
+  html+='<section class="card"><h3>Grid 30 Juz</h3><p class="hint">Hijau berarti juz pada putaran ini sudah diselesaikan. Ketuk untuk membuka hari tersebut.</p>'
+    +'<div class="putaran-nav"><button type="button" class="nav-arrow" data-action="putaran" data-dir="-1" aria-label="Putaran sebelumnya">'+IC.chevL+'</button>'
+    +'<div class="lbl">Putaran '+ui.putaranView+' dari '+maxPutaran+'</div>'
+    +'<button type="button" class="nav-arrow" data-action="putaran" data-dir="1" aria-label="Putaran berikutnya">'+IC.chevR+'</button></div>'
+    +'<div class="juz-grid">'+cells+'</div></section>';
+  return html;
+}
+
+/* ================= Halaman: Pengaturan ================= */
+function renderPengaturan(){
+  var notifState=('Notification' in window)?Notification.permission:'tidak didukung';
+  var html='<div class="topbar"><h1 class="page-title">Pengaturan</h1><p class="page-sub">Jadwal, pengingat, dan data</p></div>';
+  html+='<section class="card"><h3>Jadwal Persiapan</h3><p class="hint">Mengubah jadwal akan menyusun ulang tanggal dan halaman. Status selesai dan catatan per nomor hari tetap disimpan.</p>'
+    +'<div class="field"><label for="set-nama">Nama sapaan</label><input type="text" id="set-nama" value="'+esc(semangatNama())+'" autocomplete="name" /><p class="f-hint">Nama ini tampil pada kartu Semangat di Beranda, misalnya sapaan &ldquo;Semangat, '+esc(semangatNama())+'&rdquo;.</p></div>'
+    +'<div class="field"><label for="set-start">Tanggal mulai</label><input type="date" id="set-start" value="'+esc(settings.startDate)+'" /></div>'
+    +'<div class="field"><label for="set-start-juz">Juz mulai (Hari ke-1)</label><input type="number" id="set-start-juz" min="1" max="30" inputmode="numeric" value="'+startJuzVal()+'" /><p class="f-hint">Hari ke-1 dimulai dari juz ini: Juz '+startJuzVal()+' · Hal. '+((startJuzVal()-1)*20+1)+'–'+((startJuzVal()-1)*20+settings.pagesPerDay)+', lalu berurutan ke juz berikutnya.</p></div>'
+    +'<div class="field"><label for="set-total">Total hari persiapan</label><input type="number" id="set-total" min="1" max="200" inputmode="numeric" value="'+settings.totalDays+'" /><p class="f-hint">Hari Minggu selalu dilewati (tidak dihitung).</p></div>'
+    +'<div class="field"><label for="set-pages">Halaman per hari</label><input type="number" id="set-pages" min="1" max="20" inputmode="numeric" value="'+settings.pagesPerDay+'" /><p class="f-hint">Setiap hari membaca sejumlah halaman ini dari awal juz yang berurutan (20 halaman per juz).</p></div>'
+    +'<button type="button" class="btn btn-primary" data-action="save-settings">'+IC.save+'Simpan Pengaturan</button></section>';
+
+  html+='<section class="card"><h3>Pengingat Harian</h3><p class="hint">Notifikasi muncul saat aplikasi terbuka pada jam pengingat dan target hari itu belum selesai. Status izin notifikasi: '+esc(notifState)+'.</p>'
+    +'<div class="switch-row"><div class="sw-txt"><b>Aktifkan pengingat</b><span>Ingatkan target hafalan setiap hari</span></div>'
+    +'<label class="switch"><input type="checkbox" id="set-reminder-on" '+(settings.reminderOn?'checked':'')+' aria-label="Aktifkan pengingat harian" /><span class="track"></span></label></div>'
+    +'<div class="field" style="margin-top:12px"><label for="set-reminder-time">Jam pengingat</label><input type="time" id="set-reminder-time" value="'+esc(settings.reminderTime)+'" /></div>'
+    +'<button type="button" class="btn btn-teal" data-action="save-reminder">'+IC.bell+'Simpan Pengingat</button>'
+    +(notifState==='default'?'<div style="height:10px"></div><button type="button" class="btn btn-ghost" data-action="notif-permission">Izinkan Notifikasi</button>':'')
+    +'</section>';
+
+  html+='<section class="card"><h3>Ekspor &amp; Impor CSV</h3><p class="hint">Kolom: Hari ke, Tanggal, Juz, Halaman Awal, Halaman Akhir, Jumlah Halaman, Status, Catatan, Urutan Halaman, Putaran Juz, Juz Berikutnya.</p>'
+    +'<div class="btn-row"><button type="button" class="btn btn-ghost" data-action="export-csv">'+IC.download+'Ekspor CSV</button>'
+    +'<button type="button" class="btn btn-ghost" data-action="import-csv">'+IC.upload+'Impor CSV</button></div>'
+    +'<p class="f-hint" style="font-size:12.5px;color:var(--ink-3);margin-top:10px">Impor akan mengganti tanggal mulai, total hari, status, dan catatan mengikuti isi berkas.</p></section>';
+
+  html+='<section class="card"><h3>Reset Data</h3><p class="hint">Hapus semua status selesai dan catatan, lalu kembali ke jadwal awal (mulai 06/11/2026 dari Juz 1, 81 hari, 10 halaman per hari, Juz 1–5 sudah ditandai selesai).</p>'
+    +'<button type="button" class="btn btn-danger" data-action="reset-ask">'+IC.trash+'Reset Semua Data</button></section>';
+  return html;
+}
+
+/* ================= Sheet detail hari ================= */
+function renderSheet(){
+  var root=document.getElementById('sheet-root');
+  if(ui.confirmReset){
+    root.innerHTML='<div class="overlay" data-action="overlay"><div class="sheet" role="dialog" aria-modal="true" aria-label="Konfirmasi reset data">'
+      +'<div class="grab"></div><h3>Reset semua data?</h3>'
+      +'<p class="s-sub">Semua status selesai, catatan, dan pengaturan akan dihapus dan tidak bisa dikembalikan. Jadwal kembali ke awal: 06/11/2026 · mulai Juz 1 · 81 hari · 10 halaman per hari · Juz 1–5 sudah ditandai selesai.</p>'
+      +'<button type="button" class="btn btn-danger" data-action="reset-confirm">'+IC.trash+'Ya, Reset Data</button>'
+      +'<div style="height:10px"></div><button type="button" class="btn btn-ghost" data-action="close-sheet">Batal</button>'
+      +'</div></div>';
+    return;
+  }
+  if(ui.sheetDay==null){root.innerHTML='';return;}
+  var e=entryByDay(ui.sheetDay);
+  if(!e){root.innerHTML='';return;}
+  var r=rec(e.day),done=r.done;
+  root.innerHTML='<div class="overlay" data-action="overlay"><div class="sheet" role="dialog" aria-modal="true" aria-label="Detail hari ke-'+e.day+'">'
+    +'<div class="grab"></div>'
+    +'<h3>Hari ke-'+e.day+' · Juz '+e.juz+'</h3>'
+    +'<p class="s-sub">'+NAMA_HARI[e.date.getDay()]+', '+e.dmy+'</p>'
+    +'<div class="kv"><span>Halaman</span><b>'+e.start+' – '+e.end+' ('+e.pages+' halaman)</b></div>'
+    +'<div class="kv"><span>Urutan halaman</span><b>'+e.urutanStart+' – '+e.urutanEnd+'</b></div>'
+    +'<div class="kv"><span>Putaran juz</span><b>Putaran '+e.putaran+'</b></div>'
+    +'<div class="kv"><span>Juz berikutnya</span><b>Juz '+e.nextJuz+'</b></div>'
+    +'<div class="kv"><span>Status</span><b>'+(done?'✓ Selesai':'✗ Belum selesai')+'</b></div>'
+    +'<div style="height:16px"></div>'
+    +'<button type="button" class="btn '+(done?'btn-primary is-done check-pop':'btn-primary')+'" data-action="toggle-done" data-day="'+e.day+'" aria-pressed="'+done+'">'+(done?IC.checkDraw+'Sudah Selesai — Ketuk untuk Batalkan':IC.check+'Tandai Selesai')+'</button>'
+    +'<div class="field" style="margin-top:18px"><label for="note-input">Catatan</label>'
+    +'<textarea id="note-input" placeholder="Tulis catatan hafalan hari ini…" aria-label="Catatan hari ke-'+e.day+'">'+esc(r.note)+'</textarea></div>'
+    +'<button type="button" class="btn btn-ghost" data-action="save-note" data-day="'+e.day+'">'+IC.save+'Simpan Catatan</button>'
+    +'<div style="height:10px"></div><button type="button" class="btn btn-ghost" data-action="close-sheet">Tutup</button>'
+    +'</div></div>';
+}
+
+/* ================= Render utama ================= */
+function render(){
+  var app=document.getElementById('app');
+  var html='';
+  if(ui.tab==='beranda')html=renderBeranda();
+  else if(ui.tab==='jadwal')html=renderJadwal();
+  else if(ui.tab==='progres')html=renderProgres();
+  else html=renderPengaturan();
+  app.innerHTML='<div class="page">'+html+'</div>';
+  ['beranda','jadwal','progres','pengaturan'].forEach(function(tb){
+    var b=document.getElementById('nav-'+tb);
+    if(b){if(tb===ui.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
+  });
+  renderSheet();
+  initSemangat();
+  window.scrollTo(0,0);
+}
+var toastTimer=null;
+function toast(msg){
+  var el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){el.classList.remove('show');},2400);
+}
+function vibrate(){if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}}
+
+/* ================= CSV ================= */
+function csvEscape(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function exportCSV(){
+  var head=['Hari ke','Tanggal','Juz','Halaman Awal','Halaman Akhir','Jumlah Halaman','Status','Catatan','Urutan Halaman','Putaran Juz','Juz Berikutnya'];
+  var lines=[head.join(',')];
+  schedule.forEach(function(e){
+    var r=rec(e.day);
+    lines.push([e.day,e.dmy,e.juz,e.start,e.end,e.pages,(r.done?'✓':'✗'),r.note,(e.urutanStart+'–'+e.urutanEnd),e.putaran,e.nextJuz].map(csvEscape).join(','));
+  });
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='jadwal-tarawih.csv';
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+  toast('Berkas CSV berhasil diekspor.');
+}
+function parseCSV(text){
+  var rows=[],row=[],cur='',inQ=false,i,c;
+  text=text.replace(/^\ufeff/,'');
+  for(i=0;i<text.length;i++){
+    c=text[i];
+    if(inQ){
+      if(c==='"'){if(text[i+1]==='"'){cur+='"';i++;}else inQ=false;}
+      else cur+=c;
+    }else if(c==='"')inQ=true;
+    else if(c===','){row.push(cur);cur='';}
+    else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur='';}
+    else if(c==='\r'){}
+    else cur+=c;
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  return rows.filter(function(r){return r.length>1||(r.length===1&&r[0].trim()!=='');});
+}
+function importCSV(text){
+  var rows=parseCSV(text);
+  if(rows.length<2)throw new Error('Berkas kosong');
+  var startIdx=0;
+  var first=rows[0].join(' ').toLowerCase();
+  if(first.indexOf('hari')>=0||first.indexOf('tanggal')>=0)startIdx=1;
+  var data=rows.slice(startIdx);
+  if(!data.length)throw new Error('Tidak ada baris data');
+  var newRecords={},firstDate=null,ppd=null,firstJuz=null,count=0;
+  data.forEach(function(r){
+    var day=parseInt(r[0],10);
+    if(!day||isNaN(day))return;
+    count++;
+    var tgl=(r[1]||'').trim();
+    var m=tgl.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if(m&&day===1)firstDate=m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);
+    var jz=parseInt(r[2],10);if(jz>=1&&jz<=30&&day===1)firstJuz=jz;
+    var p=parseInt(r[5],10);if(p&&day===1)ppd=p;
+    newRecords[day]={done:(r[6]||'').indexOf('✓')>=0,note:(r[7]||'').trim()};
+  });
+  if(!count)throw new Error('Format tidak dikenali');
+  if(firstDate)settings.startDate=firstDate;
+  if(firstJuz)settings.startJuz=firstJuz;
+  if(ppd)settings.pagesPerDay=ppd;
+  settings.totalDays=count;
+  records=newRecords;
+  buildSchedule();clampFocus();
+  ui.focus=schedule.length?schedule[0].key:ui.focus;
+  save();
+}
+
+/* ================= Aksi ================= */
+function toggleDone(day){
+  var r=rec(day);
+  records[day]={done:!r.done,note:r.note||''};
+  save();vibrate();
+  toast(records[day].done?'Hari ke-'+day+' ditandai selesai.':'Hari ke-'+day+' dikembalikan ke belum selesai.');
+  render();
+}
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest('[data-action]');
+  if(!el){
+    if(ev.target.classList&&ev.target.classList.contains('overlay')){ui.sheetDay=null;ui.confirmReset=false;renderSheet();}
+    return;
+  }
+  var a=el.getAttribute('data-action');
+  if(a==='tab'){ui.tab=el.getAttribute('data-tab');render();}
+  else if(a==='period'){ui.period=el.getAttribute('data-period');render();}
+  else if(a==='step'){
+    var dir=+el.getAttribute('data-dir'),f=parseISO(ui.focus);
+    if(ui.period==='hari')f=addDays(f,dir);
+    else if(ui.period==='minggu')f=addDays(f,dir*7);
+    else f=new Date(f.getFullYear(),f.getMonth()+dir,Math.min(f.getDate(),28));
+    ui.focus=isoOf(f);clampFocus();render();
+  }
+  else if(a==='toggle-done'){toggleDone(+el.getAttribute('data-day'));}
+  else if(a==='open-day'){ui.sheetDay=+el.getAttribute('data-day');renderSheet();}
+  else if(a==='close-sheet'){ui.sheetDay=null;ui.confirmReset=false;renderSheet();}
+  else if(a==='overlay'){if(ev.target===el){ui.sheetDay=null;ui.confirmReset=false;renderSheet();}}
+  else if(a==='save-note'){
+    var day=+el.getAttribute('data-day');
+    var ta=document.getElementById('note-input');
+    var r=rec(day);
+    records[day]={done:r.done,note:ta?ta.value:''};
+    save();toast('Catatan hari ke-'+day+' disimpan.');
+    ui.sheetDay=null;render();
+  }
+  else if(a==='putaran'){
+    var maxP=maxPutaranVal();
+    ui.putaranView=Math.min(maxP,Math.max(1,(ui.putaranView||stats().putaran)+(+el.getAttribute('data-dir'))));
+    render();
+  }
+  else if(a==='save-settings'){
+    var s=document.getElementById('set-start'),tt=document.getElementById('set-total'),pg=document.getElementById('set-pages'),sj=document.getElementById('set-start-juz'),nm=document.getElementById('set-nama');
+    if(s&&s.value)settings.startDate=s.value;
+    if(nm&&nm.value.trim())settings.nama=nm.value.trim();
+    var sjv=parseInt(sj&&sj.value,10);if(sjv>=1&&sjv<=30)settings.startJuz=sjv;
+    var tv=parseInt(tt&&tt.value,10);if(tv>=1&&tv<=200)settings.totalDays=tv;
+    var pv=parseInt(pg&&pg.value,10);if(pv>=1&&pv<=20)settings.pagesPerDay=pv;
+    buildSchedule();clampFocus();save();
+    toast('Pengaturan disimpan. Jadwal disusun ulang.');
+    render();
+  }
+  else if(a==='save-reminder'){
+    var on=document.getElementById('set-reminder-on'),tm=document.getElementById('set-reminder-time');
+    settings.reminderOn=!!(on&&on.checked);
+    if(tm&&tm.value)settings.reminderTime=tm.value;
+    save();toast(settings.reminderOn?'Pengingat aktif pukul '+settings.reminderTime+'.':'Pengingat dimatikan.');
+    render();
+  }
+  else if(a==='notif-permission'){
+    if('Notification' in window){Notification.requestPermission().then(function(){render();});}
+    else toast('Perangkat ini tidak mendukung notifikasi web.');
+  }
+  else if(a==='export-csv'){exportCSV();}
+  else if(a==='import-csv'){document.getElementById('csv-file').click();}
+  else if(a==='reset-ask'){ui.confirmReset=true;renderSheet();}
+  else if(a==='reset-confirm'){
+    settings=Object.assign({},DEFAULT_SETTINGS);
+    records=cloneDefaultRecords();
+    buildSchedule();
+    ui.focus=isoOf(todayDate());clampFocus();
+    ui.confirmReset=false;ui.sheetDay=null;ui.period='hari';
+    save();toast('Data direset ke jadwal awal.');
+    render();
+  }
+});
+document.getElementById('csv-file').addEventListener('change',function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  ev.target.value='';
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{importCSV(String(reader.result));ui.tab='jadwal';toast('CSV berhasil diimpor.');render();}
+    catch(e){toast('Impor gagal: berkas CSV tidak valid.');}
+  };
+  reader.readAsText(file);
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Escape'){ui.sheetDay=null;ui.confirmReset=false;renderSheet();}
+});
+
+/* ================= Pengingat (saat aplikasi terbuka) ================= */
+setInterval(function(){
+  if(!settings.reminderOn)return;
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  var now=new Date(),hhmm=pad(now.getHours())+':'+pad(now.getMinutes());
+  var tk=isoOf(todayDate());
+  if(hhmm===settings.reminderTime&&settings.lastReminded!==tk){
+    var e=todayEntry();
+    if(e&&!isDone(e)){
+      settings.lastReminded=tk;save();
+      try{new Notification('Tarawih Tracker',{body:'Target hari ini: Juz '+e.juz+' · Hal. '+e.start+'–'+e.end+' (Hari ke-'+e.day+').',icon:'icon.webp'});}catch(err){}
+    }
+  }
+},30000);
+
+/* PWA: manifest dinamis agar ikon mengarah ke berkas ikon artefak */
+try{
+  var man={name:'Tarawih Tracker',short_name:'Tarawih',display:'standalone',background_color:'#0B1210',theme_color:'#0B1210',start_url:'.',icons:[{src:'icon.webp',sizes:'512x512',type:'image/webp',purpose:'any'}]};
+  var l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(man));
+  document.head.appendChild(l);
+}catch(e){}
+
+render();
+</script>
+</body>
+</html>
