@@ -4,35 +4,38 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#0B1210" />
+<meta name="theme-color" content="#F7F2E7" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Tarawih Tracker" />
 <link rel="apple-touch-icon" href="icon.webp" />
-<link rel="manifest" href='data:application/manifest+json,{"name":"Tarawih Tracker","short_name":"Tarawih","display":"standalone","background_color":"%230B1210","theme_color":"%230B1210","start_url":".","icons":[{"src":"icon.webp","sizes":"512x512","type":"image/webp","purpose":"any"}]}' />
+<link rel="manifest" href='data:application/manifest+json,{"name":"Tarawih Tracker","short_name":"Tarawih","display":"standalone","background_color":"%23F7F2E7","theme_color":"%23F7F2E7","start_url":".","icons":[{"src":"icon.webp","sizes":"512x512","type":"image/webp","purpose":"any"}]}' />
 <link rel="icon" href="data:," />
 <title>Tarawih Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
 <style>
+/* v4 tokens — manuscript paper, NOT the dark+neon default */
 :root{
-  --bg:#0B1210;
-  --bg2:#0E1713;
-  --glass:rgba(255,255,255,0.15);
-  --glass-soft:rgba(255,255,255,0.09);
-  --glass-border:rgba(255,255,255,0.2);
-  --green:#4ADE80;
-  --green-deep:#22C55E;
+  --bg:#F7F2E7;
+  --bg2:#F1EAD9;
+  --surface:#FFFDF7;
+  --surface-2:#F1EAD9;
+  --line:#D9CDB2;
+  --line-gold:#B98A2F;
+  --gold:#A67C2E;
+  --green:#14532D;
+  --green-deep:#14532D;
   --green-dark:#14532D;
-  --teal:#2DD4BF;
-  --amber:#FBBF24;
-  --amber-soft:#FCD34D;
-  --ink:#F2F7F4;
-  --ink-2:#C9D6CF;
-  --ink-3:#A7BBB1;
-  --danger:#F87171;
+  --teal:#0F766E;
+  --amber:#B45309;
+  --amber-soft:#92400E;
+  --ink:#1C2B22;
+  --ink-2:#4A5A50;
+  --ink-3:#6B7A6E;
+  --danger:#B91C1C;
   --radius:24px;
   --nav-h:72px;
   --sat:env(safe-area-inset-top,0px);
@@ -42,13 +45,9 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
-  font-size:16px;line-height:1.45;
-  background-image:
-    radial-gradient(560px 380px at 85% -60px, rgba(74,222,128,0.10), transparent 65%),
-    radial-gradient(480px 420px at -120px 38%, rgba(45,212,191,0.06), transparent 65%),
-    linear-gradient(180deg,#0B1210 0%,#0A100E 100%);
-  background-attachment:fixed;
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.5;
+  background:var(--bg);
   min-height:100vh;
 }
 button,[role="button"],select,summary{cursor:pointer}
@@ -62,63 +61,61 @@ button{font-family:inherit}
 .topbar{
   position:sticky;top:0;z-index:30;
   padding-top:calc(var(--sat) + 12px);padding-bottom:10px;margin:0 -16px;padding-left:16px;padding-right:16px;
-  background:linear-gradient(180deg,rgba(11,18,16,0.92) 78%,rgba(11,18,16,0));
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:var(--bg);
 }
 .page-title{font-size:22px;font-weight:800;letter-spacing:-0.02em;margin:2px 0 10px}
 .page-sub{font-size:13px;color:var(--ink-3);margin:-6px 0 12px;font-weight:500}
 .seg{
   display:flex;gap:4px;padding:4px;border-radius:999px;
-  background:var(--glass-soft);border:1px solid var(--glass-border);
-  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+  background:var(--surface);border:1px solid var(--line);
 }
 .seg button{
   flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);
   font-size:14px;font-weight:600;transition:background-color .15s ease,color .15s ease,transform .1s ease;
 }
 .seg button:active{transform:scale(.96)}
-.seg button[aria-selected="true"]{background:var(--green);color:#08130C;font-weight:700}
+.seg button[aria-selected="true"]{background:var(--green);color:#FFFDF7;font-weight:700}
 .datenav{display:flex;align-items:center;gap:8px;margin-top:10px}
 .datenav .lbl{flex:1;text-align:center;font-size:15px;font-weight:700;letter-spacing:-0.01em}
 .datenav .lbl small{display:block;font-size:12px;color:var(--ink-3);font-weight:500;margin-top:1px}
 .nav-arrow{
-  width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1px solid var(--glass-border);
-  background:var(--glass);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+  width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);border-color:var(--line);
   color:var(--ink);display:flex;align-items:center;justify-content:center;
   transition:transform .1s ease,background-color .15s ease;
 }
-.nav-arrow:active{transform:scale(.92);background:rgba(255,255,255,0.24)}
+.nav-arrow:active{transform:scale(.92);background:var(--surface-2)}
 .nav-arrow svg{width:20px;height:20px}
 
 /* ---------- Cards ---------- */
 .card{
-  background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);
-  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
-  box-shadow:0 12px 32px rgba(0,0,0,0.35),0 0 24px rgba(74,222,128,0.05),inset 0 1px 0 rgba(255,255,255,0.12);
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
   padding:20px;margin-bottom:16px;
 }
 .card h3{margin:0 0 4px;font-size:16px;font-weight:700;letter-spacing:-0.01em}
 .card .hint{font-size:13px;color:var(--ink-2);margin:0 0 12px}
-.label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.label{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ink-3)}
 .num-big{font-size:40px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 
 /* ---------- Hero ---------- */
 .hero{
   position:relative;overflow:hidden;border-radius:28px;padding:22px 22px 0;margin-bottom:16px;
-  background:linear-gradient(150deg,#1B5E3A 0%,#14532D 46%,#0C2E1D 100%);
-  border:1px solid rgba(134,239,172,0.35);
-  box-shadow:0 18px 40px rgba(0,0,0,0.45),0 0 34px rgba(74,222,128,0.16);
+  background:var(--green-dark);
+  border:1px solid var(--line-gold);
+  box-shadow:0 14px 30px rgba(0,0,0,0.35);
 }
-.hero .label{color:#BBF7D0}
-.hero-title{font-size:34px;font-weight:800;letter-spacing:-0.03em;line-height:1.08;margin:8px 0 4px;font-variant-numeric:tabular-nums}
-.hero-meta{font-size:14px;color:#D1FAE5;font-weight:500}
+.hero .label{color:#F1EAD9}
+.hero-arch{position:absolute;right:18px;top:14px;width:104px;height:132px;border:1px solid var(--line-gold);border-radius:52px 52px 6px 6px;opacity:.55;pointer-events:none}
+.hero-arch::after{content:"";position:absolute;inset:9px;border:1px solid rgba(201,168,106,0.28);border-radius:43px 43px 4px 4px}
+.hero-title{font-size:31px;font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.hero-meta{font-size:14px;color:#E8DDC0;font-weight:500}
 .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;position:relative;z-index:2}
 .hero-pct{font-size:30px;font-weight:800;letter-spacing:-0.02em}
-.hero-pct small{display:block;font-size:12px;font-weight:600;color:#BBF7D0;letter-spacing:.06em;text-transform:uppercase}
+.hero-pct small{display:block;font-size:12px;font-weight:600;color:#F1EAD9}
 .hero .wave{display:block;width:calc(100% + 44px);margin:6px -22px 0;height:56px}
-.hero.done-state{background:linear-gradient(150deg,#166534,#14532D 55%,#052E16)}
+.hero.done-state{background:#0E3D24}
 .badge-libur{
-  display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,0.18);color:var(--amber-soft);
+  display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,0.16);color:var(--amber-soft);
   border:1px solid rgba(251,191,36,0.4);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;
 }
 
@@ -131,11 +128,11 @@ button{font-family:inherit}
 }
 .btn:active{transform:scale(.975)}
 .btn svg{width:21px;height:21px;flex:0 0 auto}
-.btn-primary{background:var(--green);color:#08130C;box-shadow:0 10px 26px rgba(74,222,128,0.32)}
-.btn-primary.is-done{background:rgba(74,222,128,0.14);color:var(--green);border-color:rgba(74,222,128,0.45);box-shadow:none}
-.btn-ghost{background:var(--glass);border-color:var(--glass-border);color:var(--ink);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
-.btn-danger{background:rgba(248,113,113,0.12);border-color:rgba(248,113,113,0.4);color:#FCA5A5}
-.btn-teal{background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.4);color:#5EEAD4}
+.btn-primary{background:var(--green);color:#FFFDF7}
+.btn-primary.is-done{background:rgba(20,83,45,0.14);color:var(--green);border-color:rgba(20,83,45,0.45);box-shadow:none}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-danger{background:rgba(248,113,113,0.12);border-color:rgba(248,113,113,0.4);color:#B91C1C}
+.btn-teal{background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.4);color:#0F766E}
 .btn-row{display:flex;gap:10px}
 .btn-row .btn{flex:1}
 .check-pop svg path{stroke-dasharray:26;stroke-dashoffset:26;animation:draw .45s ease forwards}
@@ -144,13 +141,11 @@ button{font-family:inherit}
 /* ---------- Metrics ---------- */
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .metric{
-  background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:16px;
-  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
-  box-shadow:0 8px 22px rgba(0,0,0,0.3);
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;
 }
 .metric .m-top{display:flex;align-items:center;gap:8px;color:var(--ink-3)}
 .metric .m-top svg{width:18px;height:18px;color:var(--teal)}
-.metric .m-top span{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.metric .m-top span{font-size:13px;font-weight:600}
 .metric .m-val{font-size:27px;font-weight:800;letter-spacing:-0.02em;margin-top:8px;font-variant-numeric:tabular-nums}
 .metric .m-val small{font-size:14px;font-weight:600;color:var(--ink-2)}
 .metric .m-sub{font-size:12.5px;color:var(--ink-2);margin-top:2px}
@@ -161,15 +156,14 @@ button{font-family:inherit}
 .day-row{
   display:flex;align-items:center;gap:13px;width:100%;text-align:left;
   min-height:68px;padding:12px 14px;border-radius:20px;color:var(--ink);
-  background:var(--glass);border:1px solid var(--glass-border);
-  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+  background:var(--surface);border:1px solid var(--line);
   transition:transform .1s ease,background-color .15s ease;
 }
-.day-row:active{transform:scale(.985);background:rgba(255,255,255,0.22)}
-.day-row.today{border-color:rgba(74,222,128,0.55);box-shadow:0 0 18px rgba(74,222,128,0.14)}
+.day-row:active{transform:scale(.985);background:var(--surface-2)}
+.day-row.today{border-color:rgba(20,83,45,0.55)}
 .day-row .d-num{
   width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.1);border:1px solid rgba(28,43,34,0.12);
 }
 .day-row .d-num b{font-size:16px;line-height:1;font-variant-numeric:tabular-nums}
 .day-row .d-num i{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase;margin-top:2px}
@@ -181,9 +175,9 @@ button{font-family:inherit}
   font-size:12px;font-weight:700;white-space:nowrap;flex:0 0 auto;
 }
 .pill svg{width:13px;height:13px}
-.pill.done{background:rgba(74,222,128,0.18);color:var(--green);border:1px solid rgba(74,222,128,0.4)}
+.pill.done{background:rgba(20,83,45,0.18);color:var(--green);border:1px solid rgba(20,83,45,0.4)}
 .pill.todo{background:rgba(251,191,36,0.14);color:var(--amber-soft);border:1px solid rgba(251,191,36,0.38)}
-.pill.future{background:rgba(255,255,255,0.08);color:var(--ink-2);border:1px solid rgba(255,255,255,0.16)}
+.pill.future{background:rgba(28,43,34,0.06);color:var(--ink-2);border:1px solid rgba(28,43,34,0.14)}
 
 /* ---------- Charts ---------- */
 .chart-wrap{display:flex;align-items:flex-end;gap:6px;height:132px;padding-top:20px}
@@ -191,10 +185,10 @@ button{font-family:inherit}
 .bar-val{font-size:11.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .bar{
   width:100%;max-width:34px;border-radius:8px 8px 4px 4px;min-height:4px;
-  background:rgba(255,255,255,0.16);transition:height .5s cubic-bezier(.22,.8,.32,1);
+  background:rgba(28,43,34,0.14);transition:height .5s cubic-bezier(.22,.8,.32,1);
 }
-.bar.done{background:linear-gradient(180deg,#86EFAC,var(--green-deep))}
-.bar.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--green),0 0 16px rgba(74,222,128,0.5)}
+.bar.done{background:var(--green)}
+.bar.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--green)}
 .bar-lbl{font-size:11px;font-weight:600;color:var(--ink-3);white-space:nowrap}
 .bar-lbl.today{color:var(--green)}
 .chart-legend{display:flex;gap:16px;margin-top:14px;font-size:12px;color:var(--ink-2);font-weight:500;flex-wrap:wrap}
@@ -204,13 +198,13 @@ button{font-family:inherit}
 .ring-wrap{display:flex;align-items:center;gap:20px}
 .ring-box{position:relative;width:148px;height:148px;flex:0 0 148px}
 .ring-box svg{transform:rotate(-90deg)}
-.ring-bg{stroke:rgba(255,255,255,0.12)}
-.ring-fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.22,.8,.32,1);filter:drop-shadow(0 0 8px rgba(74,222,128,0.45))}
+.ring-bg{stroke:rgba(28,43,34,0.10)}
+.ring-fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.22,.8,.32,1)}
 .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ring-center b{font-size:34px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
-.ring-center span{font-size:11.5px;color:var(--ink-3);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.ring-center span{font-size:12px;color:var(--ink-3);font-weight:600}
 .ring-stats{flex:1;min-width:0}
-.ring-stats .rs{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.09)}
+.ring-stats .rs{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(28,43,34,0.07)}
 .ring-stats .rs:last-child{border-bottom:0}
 .ring-stats .rs span{font-size:13px;color:var(--ink-2);font-weight:500}
 .ring-stats .rs b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -218,24 +212,24 @@ button{font-family:inherit}
 /* ---------- Juz grid ---------- */
 .putaran-nav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .putaran-nav .lbl{flex:1;text-align:center;font-weight:700;font-size:15px}
-.juz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.juz-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .juz-cell{
-  aspect-ratio:1;border-radius:14px;border:1px solid rgba(255,255,255,0.14);
+  aspect-ratio:1;border-radius:14px;border:1px solid rgba(28,43,34,0.12);
   background:rgba(255,255,255,0.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   min-height:52px;padding:4px 2px;color:var(--ink);
 }
 .juz-cell b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
-.juz-cell span{font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
-.juz-cell.done{background:linear-gradient(150deg,rgba(74,222,128,0.85),rgba(34,197,94,0.75));border-color:rgba(134,239,172,0.6);color:#08130C}
+.juz-cell span{font-size:10px;font-weight:600;color:var(--ink-3)}
+.juz-cell.done{background:var(--green);border-color:var(--green);color:#FFFDF7}
 .juz-cell.done span{color:#14532D}
-.juz-cell.today{box-shadow:0 0 0 2px var(--green)}
+.juz-cell.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--green)}
 button.juz-cell{transition:transform .1s ease}
 button.juz-cell:active{transform:scale(.94)}
 
 /* ---------- Calendar ---------- */
 .cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal-head{margin-bottom:8px}
-.cal-head span{text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+.cal-head span{text-align:center;font-size:11px;font-weight:700;color:var(--ink-3)}
 .cal-cell{
   border-radius:13px;min-height:56px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;
   background:rgba(255,255,255,0.05);border:1px solid transparent;color:var(--ink);font-size:13px;
@@ -244,9 +238,9 @@ button.juz-cell:active{transform:scale(.94)}
 .cal-cell small{font-size:9.5px;font-weight:600;color:var(--ink-3);line-height:1.1;text-align:center}
 .cal-cell.empty{background:transparent}
 .cal-cell.sunday{opacity:.45}
-.cal-cell.prep{background:var(--glass-soft);border-color:rgba(255,255,255,0.13);width:100%;text-align:center;transition:transform .1s ease}
+.cal-cell.prep{background:var(--surface);border-color:var(--line);width:100%;text-align:center;transition:transform .1s ease}
 .cal-cell.prep:active{transform:scale(.93)}
-.cal-cell.prep.done{background:rgba(74,222,128,0.22);border-color:rgba(74,222,128,0.45)}
+.cal-cell.prep.done{background:rgba(20,83,45,0.22);border-color:rgba(20,83,45,0.45)}
 .cal-cell.prep.done small{color:var(--green)}
 .cal-cell.prep.missed{background:rgba(251,191,36,0.13);border-color:rgba(251,191,36,0.35)}
 .cal-cell.prep.missed small{color:var(--amber-soft)}
@@ -256,7 +250,7 @@ button.juz-cell:active{transform:scale(.94)}
 /* ---------- Stats strip ---------- */
 .stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
 .stat-strip .metric{padding:14px 12px;text-align:left}
-.stat-strip .m-top span{font-size:11px}
+.stat-strip .m-top span{font-size:12px}
 .stat-strip .m-val{font-size:23px}
 
 /* ---------- Settings ---------- */
@@ -264,11 +258,11 @@ button.juz-cell:active{transform:scale(.94)}
 .field label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:7px}
 .field input,.field select,.field textarea{
   width:100%;min-height:52px;padding:12px 14px;border-radius:14px;font-size:16px;font-family:inherit;
-  background:rgba(255,255,255,0.08);border:1px solid var(--glass-border);color:var(--ink);
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink);
   color-scheme:dark;
 }
 .field textarea{min-height:96px;resize:vertical;line-height:1.5}
-.field input:focus,.field textarea:focus{border-color:var(--green);outline:2px solid rgba(74,222,128,0.35);outline-offset:0}
+.field input:focus,.field textarea:focus{border-color:var(--green);outline:2px solid rgba(20,83,45,0.35);outline-offset:0}
 .field .f-hint{font-size:12.5px;color:var(--ink-3);margin-top:6px}
 .switch-row{display:flex;align-items:center;gap:12px;min-height:52px}
 .switch-row .sw-txt{flex:1}
@@ -290,9 +284,8 @@ input[type="file"].hidden-file{position:absolute;width:1px;height:1px;opacity:0;
   bottom:calc(var(--sab) + 12px);
   width:min(398px,calc(100vw - 24px));
   display:flex;gap:4px;padding:8px;
-  background:rgba(16,26,21,0.72);border:1px solid var(--glass-border);border-radius:28px;
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  box-shadow:0 18px 42px rgba(0,0,0,0.55),0 0 22px rgba(74,222,128,0.06);
+  background:#FFFDF7;border:1px solid var(--line);border-radius:28px;
+  box-shadow:0 14px 32px rgba(0,0,0,0.5);
 }
 .bottom-nav button{
   flex:1;min-height:56px;border:0;border-radius:20px;background:transparent;color:var(--ink-3);
@@ -301,25 +294,25 @@ input[type="file"].hidden-file{position:absolute;width:1px;height:1px;opacity:0;
 }
 .bottom-nav button svg{width:23px;height:23px}
 .bottom-nav button:active{transform:scale(.94)}
-.bottom-nav button[aria-current="page"]{background:rgba(74,222,128,0.16);color:var(--green)}
+.bottom-nav button[aria-current="page"]{background:rgba(20,83,45,0.16);color:var(--green)}
 
 /* ---------- Sheet / modal ---------- */
 .overlay{
-  position:fixed;inset:0;z-index:60;background:rgba(3,8,6,0.62);
+  position:fixed;inset:0;z-index:60;background:rgba(28,43,34,0.45);
   backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
   display:flex;align-items:flex-end;justify-content:center;
   animation:fadeIn .2s ease;
 }
 .sheet{
   width:min(430px,100%);max-height:88vh;overflow-y:auto;
-  background:#122019;border:1px solid var(--glass-border);border-bottom:0;
+  background:#FFFDF7;border:1px solid var(--line);border-bottom:0;
   border-radius:28px 28px 0 0;padding:14px 20px calc(var(--sab) + 22px);
   animation:slideUp .28s cubic-bezier(.22,.8,.32,1);
 }
-.sheet .grab{width:42px;height:5px;border-radius:99px;background:rgba(255,255,255,0.25);margin:0 auto 16px}
+.sheet .grab{width:42px;height:5px;border-radius:99px;background:rgba(28,43,34,0.22);margin:0 auto 16px}
 .sheet h3{margin:0 0 2px;font-size:19px;font-weight:800;letter-spacing:-0.01em}
 .sheet .s-sub{font-size:13.5px;color:var(--ink-2);margin:0 0 16px}
-.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:14.5px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(28,43,34,0.06);font-size:14.5px}
 .kv span{color:var(--ink-3)}
 .kv b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 @keyframes slideUp{from{transform:translateY(36px);opacity:.4}to{transform:translateY(0);opacity:1}}
@@ -329,7 +322,7 @@ input[type="file"].hidden-file{position:absolute;width:1px;height:1px;opacity:0;
 .toast{
   position:fixed;left:50%;transform:translateX(-50%) translateY(16px);z-index:80;
   bottom:calc(var(--sab) + var(--nav-h) + 104px);
-  background:#1C2B23;border:1px solid rgba(74,222,128,0.45);color:var(--ink);
+  background:#FFFDF7;border:1px solid rgba(20,83,45,0.45);color:var(--ink);
   padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;
   opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
   box-shadow:0 14px 34px rgba(0,0,0,0.5);max-width:calc(100vw - 40px);text-align:center;
@@ -351,25 +344,23 @@ input[type="file"].hidden-file{position:absolute;width:1px;height:1px;opacity:0;
 /* ---------- Semangat Islami ---------- */
 .semangat-card{
   position:relative;overflow:hidden;border-radius:24px;padding:20px 20px 14px;margin-bottom:16px;
-  background:rgba(255,255,255,0.04);border:1px solid rgba(74,222,128,0.18);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  box-shadow:0 12px 32px rgba(0,0,0,0.32),inset 0 1px 0 rgba(255,255,255,0.08);
+  background:var(--surface);border:1px solid var(--line);
   touch-action:pan-y;
 }
-.semangat-glow{position:absolute;left:50%;top:46%;width:280px;height:180px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(74,222,128,0.17),transparent 72%);pointer-events:none}
-.semangat-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.semangat-particle{position:absolute;border-radius:50%;background:#4ADE80;opacity:.28;animation:semangatFloat 8s ease-in-out infinite alternate}
-@keyframes semangatFloat{from{transform:translateY(8px)}to{transform:translateY(-14px)}}
+
+
+
+to{transform:translateY(-14px)}}
 .semangat-greet{position:relative;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#8FA89B;letter-spacing:.01em}
-.semangat-crescent{display:inline-block;font-size:17px;color:var(--green);line-height:1;animation:semangatPulse 3s ease-in-out infinite;transform-origin:center}
+.semangat-crescent{display:inline-flex;width:18px;height:18px;color:var(--gold);flex:0 0 18px}.semangat-crescent svg{width:18px;height:18px}
 @keyframes semangatPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-.semangat-badge{position:relative;margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.38);color:#FCD34D;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.semangat-badge{position:relative;margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.38);color:#92400E;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
 .semangat-badge svg{width:14px;height:14px}
 .semangat-quote{position:relative;text-align:center;padding:16px 2px 4px;transition:opacity .4s ease,transform .4s ease}
 .semangat-quote.exiting{opacity:0;transform:translateY(-8px)}
 .semangat-arab{font-family:"Amiri","Scheherazade New",serif;font-size:28px;line-height:1.9;color:#E8F5EE;text-align:center;margin:0 0 10px;font-weight:400}
 .semangat-text{font-size:15px;line-height:1.6;color:#E8F5EE;text-align:center;margin:0;font-weight:500}
-.semangat-source{font-size:12px;color:rgba(74,222,128,0.72);text-align:center;margin:9px 0 0;font-weight:600;letter-spacing:.02em}
+.semangat-source{font-size:12px;color:rgba(20,83,45,0.72);text-align:center;margin:9px 0 0;font-weight:600;letter-spacing:.02em}
 .semangat-word{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(6px);animation:semangatWordIn .45s ease forwards}
 @keyframes semangatWordIn{to{opacity:1;transform:translateY(0);filter:blur(0)}}
 .semangat-word.plain{display:inline;opacity:1;transform:none;filter:none;animation:semangatFade .4s ease}
@@ -378,27 +369,88 @@ input[type="file"].hidden-file{position:absolute;width:1px;height:1px;opacity:0;
 .semangat-head{position:relative;display:flex;align-items:flex-start;gap:10px}
 .semangat-head .semangat-greet{flex:1;padding-top:12px}
 .semangat-nav{display:flex;gap:6px;flex:0 0 auto}
-.semangat-nav-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(74,222,128,0.30);background:rgba(255,255,255,0.06);color:var(--green);display:flex;align-items:center;justify-content:center;padding:0}
+.semangat-nav-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(20,83,45,0.30);background:rgba(255,255,255,0.06);color:var(--green);display:flex;align-items:center;justify-content:center;padding:0}
 .semangat-nav-btn:active{transform:scale(.92)}
 .semangat-nav-btn svg{width:19px;height:19px}
 .semangat-sapaan{position:relative;font-size:12.5px;color:#8FA89B;font-weight:500;margin-top:8px}
 .semangat-meta{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:11.5px;color:#8FA89B;font-weight:600}
 .semangat-mini-dots{display:inline-flex;gap:5px;align-items:center}
-.semangat-mini-dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.25);font-style:normal}
+.semangat-mini-dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(28,43,34,0.22);font-style:normal}
 .semangat-mini-dots i.on{background:var(--green);transform:scale(1.3)}
-.semangat-progress{position:relative;height:3px;border-radius:99px;background:rgba(255,255,255,0.10);overflow:hidden;margin-top:2px}
+.semangat-progress{position:relative;height:3px;border-radius:99px;background:rgba(28,43,34,0.08);overflow:hidden;margin-top:2px}
 .semangat-progress span{display:block;height:100%;width:0;background:var(--green);border-radius:99px;animation:semangatProgress 7s linear forwards}
 .semangat-progress.paused span{animation-play-state:paused}
 @keyframes semangatProgress{from{width:0}to{width:100%}}
-.semangat-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.semangat-confetti i{position:absolute;top:-8px;width:7px;height:11px;border-radius:2px;opacity:0;animation:semangatConfetti 1.5s ease-out forwards}
-@keyframes semangatConfetti{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(190px) rotate(320deg)}}
+
+
+100%{opacity:0;transform:translateY(190px) rotate(320deg)}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
   html{scroll-behavior:auto}
-  .semangat-particle{display:none}
+  
   .semangat-crescent{animation:none}
 }
+
+/* ===== v4 override — visible redesign, 2026-12-01 ===== */
+body{line-height:1.55}
+.page-title{font-family:"Fraunces",Georgia,serif;font-size:30px;font-weight:800;letter-spacing:-0.01em}
+.card h3{font-family:"Fraunces",Georgia,serif;font-size:19px;font-weight:700}
+.hero{
+  border-radius:190px 190px 24px 24px;
+  padding:66px 24px 0;
+  text-align:center;
+  color:#FFFDF7;
+  border:2px solid var(--line-gold);
+  box-shadow:0 16px 32px rgba(28,43,34,0.18);
+}
+.hero .label{color:#E8DDC0}
+.hero-title{font-family:"Fraunces",Georgia,serif;font-size:42px;font-weight:800;line-height:1.05;color:#FFFDF7}
+.hero-meta{color:#E8DDC0}
+.hero-foot{justify-content:center;gap:18px}
+.hero-pct{color:#FFFDF7}
+.hero-pct small{color:#E8DDC0}
+.hero .pill.todo{background:rgba(255,253,247,0.16);color:#F7F2E7;border-color:rgba(255,253,247,0.45)}
+.hero .pill.done{background:rgba(255,253,247,0.18);color:#FFFDF7;border-color:rgba(255,253,247,0.5)}
+.hero-arch{right:50%;transform:translateX(50%);top:10px;width:120px;height:46px;border-radius:60px 60px 6px 6px;opacity:.4}
+.hero-arch::after{border-radius:51px 51px 4px 4px}
+.badge-libur{border-color:rgba(180,83,9,0.5)}
+.btn{border-radius:16px}
+.btn-primary{background:#14532D;color:#FFFDF7}
+.btn-primary.is-done{background:rgba(20,83,45,0.10);color:#14532D;border-color:rgba(20,83,45,0.45)}
+.btn-ghost{background:#FFFDF7;border-color:#D9CDB2;color:#1C2B22}
+.btn-teal{background:rgba(15,118,110,0.10);border-color:rgba(15,118,110,0.4);color:#0F766E}
+.btn-danger{background:rgba(185,28,28,0.08);border-color:rgba(185,28,28,0.35);color:#B91C1C}
+.seg button[aria-selected="true"]{background:#14532D;color:#FFFDF7}
+.bottom-nav{background:#FFFDF7;border-color:#D9CDB2;box-shadow:0 14px 32px rgba(28,43,34,0.16)}
+.bottom-nav button{color:#6B7A6E}
+.bottom-nav button[aria-current="page"]{background:rgba(20,83,45,0.10);color:#14532D}
+.card{background:#FFFDF7;border-color:#D9CDB2;box-shadow:0 2px 0 rgba(28,43,34,0.05)}
+.metric,.day-row{background:#FFFDF7;border-color:#D9CDB2}
+.day-row .d-num{background:#F1EAD9;border-color:#D9CDB2}
+.pill.done{background:rgba(20,83,45,0.12);color:#14532D;border-color:rgba(20,83,45,0.4)}
+.pill.todo{background:rgba(180,83,9,0.10);color:#92400E;border-color:rgba(180,83,9,0.35)}
+.pill.future{background:rgba(28,43,34,0.05);color:#4A5A50;border-color:rgba(28,43,34,0.12)}
+.juz-cell{background:#FFFDF7;border-color:#D9CDB2}
+.juz-cell.done{background:#14532D;border-color:#14532D;color:#FFFDF7}
+.juz-cell.done span{color:#E8DDC0}
+.juz-cell.today{box-shadow:0 0 0 2px #F7F2E7,0 0 0 4px #14532D}
+.bar.done{background:#14532D}
+.bar.today{box-shadow:0 0 0 2px #F7F2E7,0 0 0 4px #14532D}
+.ring-bg{stroke:#E3D9C0}
+.ring-fg{stroke:#14532D}
+.semangat-card{background:#FFFDF7;border-color:#D9CDB2;border-left:4px solid #B98A2F}
+.semangat-arab{color:#1C2B22}
+.semangat-text{color:#1C2B22}
+.semangat-source{color:#14532D}
+.semangat-badge{background:rgba(180,83,9,0.10);border-color:rgba(180,83,9,0.35);color:#92400E}
+.sheet{background:#FFFDF7;border-color:#D9CDB2}
+.toast{background:#1C2B22;border-color:#B98A2F;color:#F7F2E7}
+.field input,.field select,.field textarea{background:#FFFDF7;border-color:#D9CDB2;color:#1C2B22}
+.switch .track{background:rgba(28,43,34,0.25)}
+.switch input:checked + .track{background:#14532D}
+.cal-cell.prep.done{background:rgba(20,83,45,0.14);border-color:rgba(20,83,45,0.45)}
+.cal-cell.prep.missed{background:rgba(180,83,9,0.10);border-color:rgba(180,83,9,0.35)}
+.cal-cell.prep.today{box-shadow:0 0 0 2px #14532D}
 </style>
 </head>
 <body>
@@ -444,10 +496,10 @@ function todayDate(){var n=new Date();return new Date(n.getFullYear(),n.getMonth
 
 /* ================= State ================= */
 var LS_KEY='tarawih-tracker.v1';
-var SCHEDULE_VERSION=2; /* v2: jadwal digeser — mulai 06/11/2026 dari Juz 1, Juz 1–5 (hari ke-1 s.d. 5) sudah selesai */
-var DEFAULT_SETTINGS={startDate:'2026-11-06',startJuz:1,totalDays:81,pagesPerDay:10,nama:'FIKRI ABI',reminderOn:false,reminderTime:'05:00',lastReminded:''};
+var SCHEDULE_VERSION=4; /* v4: MULAI BARU hari ini 01/12/2026 — Juz 1–15 saja, berulang, 10 halaman pertama tiap juz, 81 hari tanpa Minggu sampai 04/03/2027, belum ada yang selesai */
+var DEFAULT_SETTINGS={startDate:'2026-12-01',startJuz:1,totalDays:81,pagesPerDay:10,nama:'FIKRI ABI',reminderOn:false,reminderTime:'05:00',lastReminded:''};
 /* Status awal: hari ke-1 s.d. 5 sudah selesai (06/11 Juz 1, 07/11 Juz 2, 09/11 Juz 3, 10/11 Juz 4, 11/11 Juz 5) — total 50 halaman, streak 5 */
-var DEFAULT_RECORDS={1:{done:true,note:''},2:{done:true,note:''},3:{done:true,note:''},4:{done:true,note:''},5:{done:true,note:''}};
+var DEFAULT_RECORDS={}; /* v4: mulai baru — belum ada hari yang selesai */
 function cloneDefaultRecords(){var o={};for(var k in DEFAULT_RECORDS)o[k]={done:DEFAULT_RECORDS[k].done,note:DEFAULT_RECORDS[k].note};return o;}
 var settings=Object.assign({},DEFAULT_SETTINGS);
 var records=cloneDefaultRecords(); /* day -> {done:bool, note:string} */
@@ -463,16 +515,13 @@ try{
     if(Array.isArray(parsed.semangatHistory))semangatHistory=parsed.semangatHistory.slice(-10);
     if(typeof parsed.semangatKondisiShown==='string')semangatKondisiShown=parsed.semangatKondisiShown;
     if(parsed.scheduleVersion!==SCHEDULE_VERSION){
-      /* Migrasi dari jadwal lama (mulai 12/11/2026 dari Juz 6): tanggal yang sama
-         kini bernomor hari +5, jadi catatan/status lama digeser +5, lalu hari
-         ke-1 s.d. 5 ditandai selesai sebagai Juz 1–5. */
-      var shifted={};
-      Object.keys(records).forEach(function(k){var n=parseInt(k,10);if(!isNaN(n))shifted[n+5]=records[k];});
-      records=shifted;
+      /* Migrasi ke v4 (mulai baru 01/12/2026): status/catatan lama milik
+         jadwal 06/11/2026, jadi TIDAK dibawa — kalau dibawa, hari lama
+         yang sudah selesai akan menandai hari baru yang salah. */
+      records={};
       settings.startDate=DEFAULT_SETTINGS.startDate;
       settings.startJuz=DEFAULT_SETTINGS.startJuz;
       settings.totalDays=DEFAULT_SETTINGS.totalDays;
-      for(var dnum=1;dnum<=5;dnum++){var prev=records[dnum]||{};records[dnum]={done:true,note:prev.note||''};}
       migrated=true;
     }
   }
@@ -482,8 +531,8 @@ if(migrated)save();
 
 var ui={tab:'beranda',period:'hari',focus:isoOf(todayDate()),sheetDay:null,confirmReset:false,putaranView:null};
 var schedule=[];
-function startJuzVal(){var j=parseInt(settings.startJuz,10);return (j>=1&&j<=30)?j:1;}
-function maxPutaranVal(){return Math.max(1,Math.ceil((startJuzVal()-1+settings.totalDays)/30));}
+function startJuzVal(){var j=parseInt(settings.startJuz,10);return (j>=1&&j<=15)?j:1;}
+function maxPutaranVal(){return Math.max(1,Math.ceil((startJuzVal()-1+settings.totalDays)/15));}
 function buildSchedule(){
   schedule=[];
   var sj=startJuzVal();
@@ -492,12 +541,12 @@ function buildSchedule(){
     guard++;
     if(d.getDay()!==0){
       var offset=(sj-1)+(day-1);
-      var juz=(offset%30)+1;
+      var juz=(offset%15)+1; /* Juz 1–15 saja, berulang */
       var start=(juz-1)*20+1;
       schedule.push({
         day:day,date:new Date(d),key:isoOf(d),dmy:fmtDMY(d),
         juz:juz,start:start,end:start+settings.pagesPerDay-1,pages:settings.pagesPerDay,
-        putaran:Math.floor(offset/30)+1,nextJuz:(juz%30)+1,
+        putaran:Math.floor(offset/15)+1,nextJuz:(juz%15)+1,
         urutanStart:(day-1)*settings.pagesPerDay+1,urutanEnd:day*settings.pagesPerDay
       });
       day++;
@@ -740,6 +789,7 @@ function semangatMetaHTML(){
   return '<span>'+esc(label)+'</span><span class="semangat-mini-dots" aria-hidden="true">'+dots+'</span>';
 }
 function semangatParticlesHTML(){
+  return ''; /* v3: partikel dihapus — satu momen saja, bukan dekorasi berserakan */
   if(semangatRM())return '';
   var dots=[[8,18,4],[18,68,3],[30,28,3],[46,78,4],[58,16,3],[70,62,4],[82,30,3],[90,74,3],[14,42,2],[64,44,2],[38,54,2],[86,52,3]];
   return dots.map(function(p,i){
@@ -751,8 +801,8 @@ function semangatCardHTML(st){
   var nama=semangatNama();
   var doneToday=semangatTodayDone();
   var h='<section class="semangat-card" id="semangat-card" aria-label="Kata penyemangat islami">';
-  h+='<div class="semangat-glow" aria-hidden="true"></div><div class="semangat-particles" aria-hidden="true">'+semangatParticlesHTML()+'</div><div class="semangat-confetti" id="semangat-confetti" aria-hidden="true"></div>';
-  h+='<div class="semangat-head"><div class="semangat-greet"><span class="semangat-crescent" aria-hidden="true">☪</span><span>Semangat, '+esc(nama)+'</span></div>';
+  h+='';
+  h+='<div class="semangat-head"><div class="semangat-greet"><span class="semangat-crescent" aria-hidden="true">'+IC.moon+'</span><span>Semangat, '+esc(nama)+'</span></div>';
   if(!doneToday)h+='<div class="semangat-nav"><button type="button" class="semangat-nav-btn" data-semangat-nav="-1" aria-label="Kutipan sebelumnya">'+IC.chevL+'</button><button type="button" class="semangat-nav-btn" data-semangat-nav="1" aria-label="Kutipan berikutnya">'+IC.chevR+'</button></div>';
   h+='</div>';
   h+='<div class="semangat-sapaan">'+esc(semangatSapaanWaktu())+'</div>';
@@ -779,7 +829,7 @@ function semangatConfetti(){
   var tk=isoOf(todayDate());
   if(semangatState.confettiFor===tk)return;
   semangatState.confettiFor=tk;
-  var colors=['#4ADE80','#86EFAC','#2DD4BF','#22C55E','#BBF7D0'];
+  var colors=['#14532D','#14532D','#0F766E','#14532D','#F1EAD9'];
   var html='';
   for(var i=0;i<22;i++){
     var left=(4+Math.random()*92).toFixed(1),delay=(Math.random()*0.35).toFixed(2),bg=colors[i%colors.length],rot=Math.floor(Math.random()*180);
@@ -919,7 +969,7 @@ function sparklineSVG(){
   var base=stats().totalPages-last.filter(function(e){return isDone(e);}).length*settings.pagesPerDay;
   cum=base;
   last.forEach(function(e,i){if(isDone(e))cum+=settings.pagesPerDay;pts.push((i/(last.length-1)*100).toFixed(1)+','+(30-(cum/Math.max(1,stats().totalPages))*26-2).toFixed(1));});
-  return '<svg class="spark" width="100%" height="32" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts.join(' ')+'" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<svg class="spark" width="100%" height="32" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts.join(' ')+'" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 function weekBarsHTML(anchorDate){
   var ws=weekStartOf(anchorDate),t=isoOf(todayDate());
@@ -933,7 +983,7 @@ function weekBarsHTML(anchorDate){
       +'<span class="bar-lbl'+(e&&e.key===t?' today':'')+'">'+NAMA_HARI_SINGKAT[d.getDay()]+' '+d.getDate()+'</span></div>';
   }
   return '<div class="chart-wrap" role="img" aria-label="Grafik halaman per hari dalam seminggu">'+cols+'</div>'
-    +'<div class="chart-legend"><span><i style="background:#4ADE80"></i>Sudah dibaca</span><span><i style="background:rgba(255,255,255,0.25)"></i>Belum dibaca</span><span><i style="background:transparent;border:2px solid #4ADE80"></i>Hari ini</span></div>';
+    +'<div class="chart-legend"><span><i style="background:#14532D"></i>Sudah dibaca</span><span><i style="background:rgba(28,43,34,0.22)"></i>Belum dibaca</span><span><i style="background:transparent;border:2px solid #14532D"></i>Hari ini</span></div>';
 }
 
 /* ================= Halaman: Beranda ================= */
@@ -947,10 +997,10 @@ function renderBeranda(){
   /* --- Kartu target --- */
   if(isSunday){
     var nx=nextEntryAfter(ui.focus);
-    html+='<section class="hero"><span class="badge-libur">'+IC.moon+' Hari libur persiapan</span>'
+    html+='<section class="hero"><div class="hero-arch" aria-hidden="true"></div><span class="badge-libur">'+IC.moon+' Hari libur persiapan</span>'
       +'<div class="hero-title">Minggu, Istirahat</div>'
       +'<p class="hero-meta">Hari Minggu tidak dihitung sebagai hari persiapan. '+(nx?'Target berikutnya: <b>Juz '+nx.juz+' · Hal. '+nx.start+'–'+nx.end+'</b> pada '+NAMA_HARI[nx.date.getDay()]+', '+nx.dmy+'.':'Jadwal persiapan sudah selesai.')+'</p>'
-      +'<svg class="wave" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C60 14 120 52 200 32 C280 12 340 46 400 26 L400 56 L0 56 Z" fill="rgba(255,255,255,0.10)"/><path d="M0 44 C70 26 140 56 220 40 C300 24 350 50 400 38 L400 56 L0 56 Z" fill="rgba(74,222,128,0.20)"/></svg></section>';
+      +'<div class="hero-arch" aria-hidden="true"></div></section>';
     if(nx){
       html+='<button type="button" class="btn '+(isDone(nx)?'btn-primary is-done check-pop':'btn-primary')+'" data-action="toggle-done" data-day="'+nx.day+'">'
         +(isDone(nx)?IC.checkDraw+'Sudah Selesai — Hari ke-'+nx.day:IC.check+'Tandai Selesai — Hari ke-'+nx.day)+'</button><div style="height:16px"></div>';
@@ -958,13 +1008,13 @@ function renderBeranda(){
   }else if(focusEntry){
     var e=focusEntry,done=isDone(e);
     var label=e.key===t?'Target Hari Ini':(e.key<t?'Target · Sudah Lewat':'Target · Mendatang');
-    html+='<section class="hero'+(done?' done-state':'')+'"><span class="label">'+label+' · Hari ke-'+e.day+'</span>'
-      +'<div class="hero-title">Juz '+e.juz+' · Hal. '+e.start+'–'+e.end+'</div>'
+    html+='<section class="hero'+(done?' done-state':'')+'"><div class="hero-arch" aria-hidden="true"></div><span class="label">'+label+' · Hari ke-'+e.day+'</span>'
+      +'<div class="hero-title">Juz '+e.juz+' · <span style="white-space:nowrap">Hal. '+e.start+'–'+e.end+'</span></div>'
       +'<p class="hero-meta">'+NAMA_HARI[e.date.getDay()]+', '+e.dmy+' · '+e.pages+' halaman · Putaran '+e.putaran+' · Berikutnya Juz '+e.nextJuz+'</p>'
       +'<div class="hero-foot"><div class="hero-pct">'+st.pct+'%<small>dari total persiapan</small></div>'
       +(done?'<span class="pill done" style="font-size:13px;padding:8px 14px">'+IC.check+'Selesai</span>':'<span class="pill todo" style="font-size:13px;padding:8px 14px">'+IC.x+'Belum selesai</span>')
       +'</div>'
-      +'<svg class="wave" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C60 14 120 52 200 32 C280 12 340 46 400 26 L400 56 L0 56 Z" fill="rgba(255,255,255,0.10)"/><path d="M0 44 C70 26 140 56 220 40 C300 24 350 50 400 38 L400 56 L0 56 Z" fill="rgba(74,222,128,0.22)"/></svg></section>'
+      +'<div class="hero-arch" aria-hidden="true"></div></section>'
       +'<button type="button" class="btn '+(done?'btn-primary is-done check-pop':'btn-primary')+'" data-action="toggle-done" data-day="'+e.day+'" aria-pressed="'+done+'">'
       +(done?IC.checkDraw+'Sudah Selesai — Ketuk untuk Batalkan':IC.check+'Tandai Selesai')+'</button><div style="height:16px"></div>';
   }else{
@@ -1034,7 +1084,7 @@ function renderJadwal(){
       var d=new Date(y,m,dnum),key=isoOf(d),en=entryByKey(key);
       if(en){
         var cls=isDone(en)?'done':(key<t?'missed':'');
-        cells+='<button type="button" class="cal-cell prep '+cls+(key===t?' today':'')+'" data-action="open-day" data-day="'+en.day+'" aria-label="Hari ke-'+en.day+', Juz '+en.juz+', '+(isDone(en)?'selesai':'belum selesai')+'"><b>'+dnum+'</b><small>Juz '+en.juz+'<br>'+en.start+'–'+en.end+'</small><span class="cdot" style="background:'+(isDone(en)?'#4ADE80':(key<t?'#FBBF24':'rgba(255,255,255,0.3)'))+'"></span></button>';
+        cells+='<button type="button" class="cal-cell prep '+cls+(key===t?' today':'')+'" data-action="open-day" data-day="'+en.day+'" aria-label="Hari ke-'+en.day+', Juz '+en.juz+', '+(isDone(en)?'selesai':'belum selesai')+'"><b>'+dnum+'</b><small>Juz '+en.juz+'<br>'+en.start+'–'+en.end+'</small><span class="cdot" style="background:'+(isDone(en)?'#14532D':(key<t?'#B45309':'rgba(255,255,255,0.3)'))+'"></span></button>';
       }else if(d.getDay()===0){
         cells+='<div class="cal-cell sunday"><b>'+dnum+'</b><small>Libur</small></div>';
       }else{
@@ -1083,7 +1133,7 @@ function renderProgres(){
   var totalWeeks=wdata.length||1;
   var avg=Math.round(wdata.reduce(function(a,w){return a+w.donePages;},0)/totalWeeks);
   html+='<section class="card"><h3>Kemajuan per Minggu</h3><p class="hint">Halaman selesai per minggu (angka di bawah = minggu ke-) · rata-rata '+avg+' halaman/minggu.</p><div class="chart-wrap" role="img" aria-label="Grafik halaman selesai per minggu, rata-rata '+avg+' halaman">'+bars+'</div>'
-    +'<div class="chart-legend"><span><i style="background:#4ADE80"></i>Halaman selesai</span><span><i style="background:transparent;border:2px solid #4ADE80"></i>Minggu ini</span></div></section>';
+    +'<div class="chart-legend"><span><i style="background:#14532D"></i>Halaman selesai</span><span><i style="background:transparent;border:2px solid #14532D"></i>Minggu ini</span></div></section>';
 
   html+='<div class="stat-strip">'
     +'<div class="metric"><div class="m-top">'+IC.check+'<span>Selesai</span></div><div class="m-val">'+st.done+'</div><div class="m-sub">hari</div></div>'
@@ -1091,11 +1141,11 @@ function renderProgres(){
     +'<div class="metric"><div class="m-top">'+IC.book+'<span>Rata-rata</span></div><div class="m-val">'+avg+'</div><div class="m-sub">hlm / minggu</div></div>'
     +'</div>';
 
-  /* Grid 30 juz per putaran */
+  /* Grid 15 juz per putaran */
   var maxPutaran=maxPutaranVal();
   if(ui.putaranView==null||ui.putaranView>maxPutaran)ui.putaranView=st.putaran;
   var cells='';
-  for(var j=1;j<=30;j++){
+  for(var j=1;j<=15;j++){
     var en=null;
     for(var si=0;si<schedule.length;si++){if(schedule[si].juz===j&&schedule[si].putaran===ui.putaranView){en=schedule[si];break;}}
     var done=en&&isDone(en);
@@ -1106,7 +1156,7 @@ function renderProgres(){
       cells+='<div class="juz-cell" aria-hidden="true"><b>'+j+'</b><span>—</span></div>';
     }
   }
-  html+='<section class="card"><h3>Grid 30 Juz</h3><p class="hint">Hijau berarti juz pada putaran ini sudah diselesaikan. Ketuk untuk membuka hari tersebut.</p>'
+  html+='<section class="card"><h3>Grid 15 Juz</h3><p class="hint">Hijau berarti juz pada putaran ini sudah diselesaikan. Ketuk untuk membuka hari tersebut.</p>'
     +'<div class="putaran-nav"><button type="button" class="nav-arrow" data-action="putaran" data-dir="-1" aria-label="Putaran sebelumnya">'+IC.chevL+'</button>'
     +'<div class="lbl">Putaran '+ui.putaranView+' dari '+maxPutaran+'</div>'
     +'<button type="button" class="nav-arrow" data-action="putaran" data-dir="1" aria-label="Putaran berikutnya">'+IC.chevR+'</button></div>'
@@ -1121,9 +1171,9 @@ function renderPengaturan(){
   html+='<section class="card"><h3>Jadwal Persiapan</h3><p class="hint">Mengubah jadwal akan menyusun ulang tanggal dan halaman. Status selesai dan catatan per nomor hari tetap disimpan.</p>'
     +'<div class="field"><label for="set-nama">Nama sapaan</label><input type="text" id="set-nama" value="'+esc(semangatNama())+'" autocomplete="name" /><p class="f-hint">Nama ini tampil pada kartu Semangat di Beranda, misalnya sapaan &ldquo;Semangat, '+esc(semangatNama())+'&rdquo;.</p></div>'
     +'<div class="field"><label for="set-start">Tanggal mulai</label><input type="date" id="set-start" value="'+esc(settings.startDate)+'" /></div>'
-    +'<div class="field"><label for="set-start-juz">Juz mulai (Hari ke-1)</label><input type="number" id="set-start-juz" min="1" max="30" inputmode="numeric" value="'+startJuzVal()+'" /><p class="f-hint">Hari ke-1 dimulai dari juz ini: Juz '+startJuzVal()+' · Hal. '+((startJuzVal()-1)*20+1)+'–'+((startJuzVal()-1)*20+settings.pagesPerDay)+', lalu berurutan ke juz berikutnya.</p></div>'
+    +'<div class="field"><label for="set-start-juz">Juz mulai (Hari ke-1)</label><input type="number" id="set-start-juz" min="1" max="15" inputmode="numeric" value="'+startJuzVal()+'" /><p class="f-hint">Hari ke-1 dimulai dari juz ini: Juz '+startJuzVal()+' · Hal. '+((startJuzVal()-1)*20+1)+'–'+((startJuzVal()-1)*20+settings.pagesPerDay)+' (10 halaman pertama juz itu), lalu berurutan ke juz berikutnya dan kembali ke Juz 1 setelah Juz 15.</p></div>'
     +'<div class="field"><label for="set-total">Total hari persiapan</label><input type="number" id="set-total" min="1" max="200" inputmode="numeric" value="'+settings.totalDays+'" /><p class="f-hint">Hari Minggu selalu dilewati (tidak dihitung).</p></div>'
-    +'<div class="field"><label for="set-pages">Halaman per hari</label><input type="number" id="set-pages" min="1" max="20" inputmode="numeric" value="'+settings.pagesPerDay+'" /><p class="f-hint">Setiap hari membaca sejumlah halaman ini dari awal juz yang berurutan (20 halaman per juz).</p></div>'
+    +'<div class="field"><label for="set-pages">Halaman per hari</label><input type="number" id="set-pages" min="1" max="20" inputmode="numeric" value="'+settings.pagesPerDay+'" /><p class="f-hint">Setiap hari membaca sejumlah halaman ini dari awal juz (10 halaman pertama tiap juz; Juz 1 hal. 1–10, Juz 2 hal. 21–30, dan seterusnya).</p></div>'
     +'<button type="button" class="btn btn-primary" data-action="save-settings">'+IC.save+'Simpan Pengaturan</button></section>';
 
   html+='<section class="card"><h3>Pengingat Harian</h3><p class="hint">Notifikasi muncul saat aplikasi terbuka pada jam pengingat dan target hari itu belum selesai. Status izin notifikasi: '+esc(notifState)+'.</p>'
@@ -1139,7 +1189,7 @@ function renderPengaturan(){
     +'<button type="button" class="btn btn-ghost" data-action="import-csv">'+IC.upload+'Impor CSV</button></div>'
     +'<p class="f-hint" style="font-size:12.5px;color:var(--ink-3);margin-top:10px">Impor akan mengganti tanggal mulai, total hari, status, dan catatan mengikuti isi berkas.</p></section>';
 
-  html+='<section class="card"><h3>Reset Data</h3><p class="hint">Hapus semua status selesai dan catatan, lalu kembali ke jadwal awal (mulai 06/11/2026 dari Juz 1, 81 hari, 10 halaman per hari, Juz 1–5 sudah ditandai selesai).</p>'
+  html+='<section class="card"><h3>Reset Data</h3><p class="hint">Hapus semua status selesai dan catatan, lalu kembali ke jadwal awal (mulai 01/12/2026 dari Juz 1, 81 hari, 10 halaman per hari, Juz 1–15 berulang, belum ada yang selesai).</p>'
     +'<button type="button" class="btn btn-danger" data-action="reset-ask">'+IC.trash+'Reset Semua Data</button></section>';
   return html;
 }
@@ -1150,7 +1200,7 @@ function renderSheet(){
   if(ui.confirmReset){
     root.innerHTML='<div class="overlay" data-action="overlay"><div class="sheet" role="dialog" aria-modal="true" aria-label="Konfirmasi reset data">'
       +'<div class="grab"></div><h3>Reset semua data?</h3>'
-      +'<p class="s-sub">Semua status selesai, catatan, dan pengaturan akan dihapus dan tidak bisa dikembalikan. Jadwal kembali ke awal: 06/11/2026 · mulai Juz 1 · 81 hari · 10 halaman per hari · Juz 1–5 sudah ditandai selesai.</p>'
+      +'<p class="s-sub">Semua status selesai, catatan, dan pengaturan akan dihapus dan tidak bisa dikembalikan. Jadwal kembali ke awal: 01/12/2026 · mulai Juz 1 · 81 hari · 10 halaman per hari · Juz 1–15 berulang · belum ada yang selesai.</p>'
       +'<button type="button" class="btn btn-danger" data-action="reset-confirm">'+IC.trash+'Ya, Reset Data</button>'
       +'<div style="height:10px"></div><button type="button" class="btn btn-ghost" data-action="close-sheet">Batal</button>'
       +'</div></div>';
@@ -1254,7 +1304,7 @@ function importCSV(text){
     var tgl=(r[1]||'').trim();
     var m=tgl.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
     if(m&&day===1)firstDate=m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);
-    var jz=parseInt(r[2],10);if(jz>=1&&jz<=30&&day===1)firstJuz=jz;
+    var jz=parseInt(r[2],10);if(jz>=1&&jz<=15&&day===1)firstJuz=jz;
     var p=parseInt(r[5],10);if(p&&day===1)ppd=p;
     newRecords[day]={done:(r[6]||'').indexOf('✓')>=0,note:(r[7]||'').trim()};
   });
@@ -1314,7 +1364,7 @@ document.addEventListener('click',function(ev){
     var s=document.getElementById('set-start'),tt=document.getElementById('set-total'),pg=document.getElementById('set-pages'),sj=document.getElementById('set-start-juz'),nm=document.getElementById('set-nama');
     if(s&&s.value)settings.startDate=s.value;
     if(nm&&nm.value.trim())settings.nama=nm.value.trim();
-    var sjv=parseInt(sj&&sj.value,10);if(sjv>=1&&sjv<=30)settings.startJuz=sjv;
+    var sjv=parseInt(sj&&sj.value,10);if(sjv>=1&&sjv<=15)settings.startJuz=sjv;
     var tv=parseInt(tt&&tt.value,10);if(tv>=1&&tv<=200)settings.totalDays=tv;
     var pv=parseInt(pg&&pg.value,10);if(pv>=1&&pv<=20)settings.pagesPerDay=pv;
     buildSchedule();clampFocus();save();
@@ -1377,7 +1427,7 @@ setInterval(function(){
 
 /* PWA: manifest dinamis agar ikon mengarah ke berkas ikon artefak */
 try{
-  var man={name:'Tarawih Tracker',short_name:'Tarawih',display:'standalone',background_color:'#0B1210',theme_color:'#0B1210',start_url:'.',icons:[{src:'icon.webp',sizes:'512x512',type:'image/webp',purpose:'any'}]};
+  var man={name:'Tarawih Tracker',short_name:'Tarawih',display:'standalone',background_color:'#F7F2E7',theme_color:'#F7F2E7',start_url:'.',icons:[{src:'icon.webp',sizes:'512x512',type:'image/webp',purpose:'any'}]};
   var l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(man));
   document.head.appendChild(l);
 }catch(e){}
