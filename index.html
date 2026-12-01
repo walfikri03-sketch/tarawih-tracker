@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#F7F2E7" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -36,6 +36,11 @@
   --ink-2:#4A5A50;
   --ink-3:#6B7A6E;
   --danger:#B91C1C;
+  --on-green:#FFFDF7;
+  --ease-out:cubic-bezier(0.22,1,0.36,1);
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+  --dur-fast:180ms;
+  --dur-med:320ms;
   --radius:24px;
   --nav-h:72px;
   --sat:env(safe-area-inset-top,0px);
@@ -415,42 +420,108 @@ body{line-height:1.55}
 .hero-arch::after{border-radius:51px 51px 4px 4px}
 .badge-libur{border-color:rgba(180,83,9,0.5)}
 .btn{border-radius:16px}
-.btn-primary{background:#14532D;color:#FFFDF7}
+.btn-primary{background:var(--green);color:var(--on-green)}
 .btn-primary.is-done{background:rgba(20,83,45,0.10);color:#14532D;border-color:rgba(20,83,45,0.45)}
-.btn-ghost{background:#FFFDF7;border-color:#D9CDB2;color:#1C2B22}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .btn-teal{background:rgba(15,118,110,0.10);border-color:rgba(15,118,110,0.4);color:#0F766E}
 .btn-danger{background:rgba(185,28,28,0.08);border-color:rgba(185,28,28,0.35);color:#B91C1C}
-.seg button[aria-selected="true"]{background:#14532D;color:#FFFDF7}
-.bottom-nav{background:#FFFDF7;border-color:#D9CDB2;box-shadow:0 14px 32px rgba(28,43,34,0.16)}
+.seg button[aria-selected="true"]{background:var(--green);color:var(--on-green)}
+.bottom-nav{background:var(--surface);border-color:var(--line);box-shadow:0 14px 32px rgba(28,43,34,0.16)}
 .bottom-nav button{color:#6B7A6E}
 .bottom-nav button[aria-current="page"]{background:rgba(20,83,45,0.10);color:#14532D}
-.card{background:#FFFDF7;border-color:#D9CDB2;box-shadow:0 2px 0 rgba(28,43,34,0.05)}
-.metric,.day-row{background:#FFFDF7;border-color:#D9CDB2}
-.day-row .d-num{background:#F1EAD9;border-color:#D9CDB2}
+.card{background:var(--surface);border-color:var(--line);box-shadow:0 1px 0 var(--line),0 10px 18px rgba(28,43,34,0.07)}
+.metric,.day-row{background:var(--surface);border-color:var(--line)}
+.day-row .d-num{background:var(--surface-2);border-color:var(--line)}
 .pill.done{background:rgba(20,83,45,0.12);color:#14532D;border-color:rgba(20,83,45,0.4)}
 .pill.todo{background:rgba(180,83,9,0.10);color:#92400E;border-color:rgba(180,83,9,0.35)}
 .pill.future{background:rgba(28,43,34,0.05);color:#4A5A50;border-color:rgba(28,43,34,0.12)}
-.juz-cell{background:#FFFDF7;border-color:#D9CDB2}
-.juz-cell.done{background:#14532D;border-color:#14532D;color:#FFFDF7}
-.juz-cell.done span{color:#E8DDC0}
-.juz-cell.today{box-shadow:0 0 0 2px #F7F2E7,0 0 0 4px #14532D}
-.bar.done{background:#14532D}
-.bar.today{box-shadow:0 0 0 2px #F7F2E7,0 0 0 4px #14532D}
+.juz-cell{background:var(--surface);border-color:var(--line)}
+.juz-cell.done{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.juz-cell.done span{color:var(--on-green);opacity:.75}
+.juz-cell.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--green)}
+.bar.done{background:var(--green)}
+.bar.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--green)}
 .ring-bg{stroke:#E3D9C0}
-.ring-fg{stroke:#14532D}
-.semangat-card{background:#FFFDF7;border-color:#D9CDB2;border-left:4px solid #B98A2F}
+.ring-fg{stroke:var(--green)}
+.semangat-card{background:var(--surface);border-color:var(--line);border-left:4px solid var(--line-gold)}
 .semangat-arab{color:#1C2B22}
 .semangat-text{color:#1C2B22}
 .semangat-source{color:#14532D}
 .semangat-badge{background:rgba(180,83,9,0.10);border-color:rgba(180,83,9,0.35);color:#92400E}
-.sheet{background:#FFFDF7;border-color:#D9CDB2}
-.toast{background:#1C2B22;border-color:#B98A2F;color:#F7F2E7}
-.field input,.field select,.field textarea{background:#FFFDF7;border-color:#D9CDB2;color:#1C2B22}
+.sheet{background:var(--surface);border-color:var(--line)}
+.toast{background:var(--ink);border-color:var(--line-gold);color:var(--bg)}
+.field input,.field select,.field textarea{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .switch .track{background:rgba(28,43,34,0.25)}
-.switch input:checked + .track{background:#14532D}
+.switch input:checked + .track{background:var(--green)}
 .cal-cell.prep.done{background:rgba(20,83,45,0.14);border-color:rgba(20,83,45,0.45)}
 .cal-cell.prep.missed{background:rgba(180,83,9,0.10);border-color:rgba(180,83,9,0.35)}
-.cal-cell.prep.today{box-shadow:0 0 0 2px #14532D}
+.cal-cell.prep.today{box-shadow:0 0 0 2px var(--green)}
+
+/* ===== v5 — tema gelap + animasi (kombo demolab/papercraft/emil/boardui/bencho/uiarc) ===== */
+html[data-theme="dark"]{
+  --bg:#0A120E; --bg2:#0E1A13;
+  --surface:#122019; --surface-2:#1A2E22;
+  --line:rgba(255,255,255,0.12); --line-gold:rgba(201,168,106,0.45);
+  --gold:#C9A86A; --green:#7ED491; --green-deep:#4ADE80; --green-dark:#14532D;
+  --teal:#2DD4BF; --amber:#FBBF24; --amber-soft:#FCD34D;
+  --ink:#EDF3EE; --ink-2:#C9D6CF; --ink-3:#9DB3A6; --danger:#F87171;
+  --on-green:#08130C;
+  color-scheme:dark;
+}
+html[data-theme="dark"] body{background:var(--bg)}
+html[data-theme="dark"] .topbar{background:var(--bg)}
+html[data-theme="dark"] .card{box-shadow:0 1px 0 rgba(255,255,255,0.08),0 12px 24px rgba(0,0,0,0.35)}
+html[data-theme="dark"] .hero{box-shadow:0 16px 32px rgba(0,0,0,0.45)}
+html[data-theme="dark"] .bottom-nav{box-shadow:0 14px 32px rgba(0,0,0,0.5)}
+html[data-theme="dark"] .ring-bg{stroke:rgba(255,255,255,0.12)}
+html[data-theme="dark"] .pill.done{background:rgba(126,212,145,0.14);color:#7ED491;border-color:rgba(126,212,145,0.4)}
+html[data-theme="dark"] .pill.todo{background:rgba(251,191,36,0.12);color:#FCD34D;border-color:rgba(251,191,36,0.35)}
+html[data-theme="dark"] .btn-primary.is-done{background:rgba(126,212,145,0.12);color:#7ED491;border-color:rgba(126,212,145,0.45)}
+html[data-theme="dark"] .bottom-nav button[aria-current="page"]{background:rgba(126,212,145,0.14);color:#7ED491}
+html[data-theme="dark"] .semangat-badge{background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.35);color:#FCD34D}
+html[data-theme="dark"] .cal-cell.prep.done{background:rgba(126,212,145,0.16);border-color:rgba(126,212,145,0.45)}
+html[data-theme="dark"] .cal-cell.prep.missed{background:rgba(251,191,36,0.10);border-color:rgba(251,191,36,0.35)}
+/* transisi tema: hanya warna, bukan transition:all (emil) */
+body,.card,.metric,.day-row,.bottom-nav,.sheet,.topbar,.seg,.field input,.field select,.field textarea{
+  transition:background-color var(--dur-med) var(--ease-out),color var(--dur-med) var(--ease-out),border-color var(--dur-med) var(--ease-out);
+}
+/* tombol tema di topbar (liquid toggle ala bencho) */
+.theme-btn{
+  width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;
+  transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-med) var(--ease-out);
+}
+.theme-btn:active{transform:scale(.88)}
+.theme-btn svg{width:20px;height:20px}
+.page-title-row{display:flex;align-items:center;gap:10px}
+.page-title-row .page-title{flex:1}
+/* animasi: hinge kertas (papercraft) untuk hero, stagger untuk baris hari */
+@keyframes paperRise{from{opacity:0;transform:translateY(16px) rotateX(10deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{transform:scale(.9)}to{transform:scale(1)}}
+.hero{transform-origin:top center;animation:paperRise 520ms var(--ease-out) both}
+.page{animation:pageIn .32s var(--ease-out)}
+.day-list .day-row{animation:rowIn 420ms var(--ease-out) both}
+.day-list .day-row:nth-child(2){animation-delay:45ms}
+.day-list .day-row:nth-child(3){animation-delay:90ms}
+.day-list .day-row:nth-child(4){animation-delay:135ms}
+.day-list .day-row:nth-child(5){animation-delay:180ms}
+.day-list .day-row:nth-child(6){animation-delay:225ms}
+.bottom-nav button[aria-current="page"] svg{animation:popIn 320ms var(--ease-spring)}
+.bottom-nav button{transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.bottom-nav button:active{transform:scale(.92)}
+.seg button{transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-spring)}
+.seg button:active{transform:scale(.95)}
+.btn{transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-out)}
+.btn:active{transform:scale(.96)}
+.ring-fg{transition:stroke-dashoffset 700ms var(--ease-out)}
+.bar{transition:height 500ms var(--ease-out)}
+@media (prefers-reduced-motion: reduce){
+  .hero,.page,.day-list .day-row,.bottom-nav button[aria-current="page"] svg{animation:none !important}
+  body,.card,.metric,.day-row,.bottom-nav,.sheet,.topbar,.seg,.field input,.field select,.field textarea{transition:none !important}
+}
+.btn-teal.is-done{background:rgba(15,118,110,0.12);color:var(--teal);border-color:var(--teal)}
+html[data-theme="dark"] .btn-teal.is-done{background:rgba(45,212,191,0.14);color:#2DD4BF;border-color:rgba(45,212,191,0.45)}
 </style>
 </head>
 <body>
@@ -496,8 +567,8 @@ function todayDate(){var n=new Date();return new Date(n.getFullYear(),n.getMonth
 
 /* ================= State ================= */
 var LS_KEY='tarawih-tracker.v1';
-var SCHEDULE_VERSION=4; /* v4: MULAI BARU hari ini 01/12/2026 — Juz 1–15 saja, berulang, 10 halaman pertama tiap juz, 81 hari tanpa Minggu sampai 04/03/2027, belum ada yang selesai */
-var DEFAULT_SETTINGS={startDate:'2026-12-01',startJuz:1,totalDays:81,pagesPerDay:10,nama:'FIKRI ABI',reminderOn:false,reminderTime:'05:00',lastReminded:''};
+var SCHEDULE_VERSION=6; /* v6: target sama seperti v5 + jalur Binnadzar 5 hlm/hari, Juz 15 turun ke Juz 1, 2 hari per juz, berputar */
+var DEFAULT_SETTINGS={startDate:'2026-12-01',startJuz:1,totalDays:81,pagesPerDay:10,nama:'FIKRI ABI',reminderOn:false,reminderTime:'05:00',lastReminded:'',theme:'terang'};
 /* Status awal: hari ke-1 s.d. 5 sudah selesai (06/11 Juz 1, 07/11 Juz 2, 09/11 Juz 3, 10/11 Juz 4, 11/11 Juz 5) — total 50 halaman, streak 5 */
 var DEFAULT_RECORDS={}; /* v4: mulai baru — belum ada hari yang selesai */
 function cloneDefaultRecords(){var o={};for(var k in DEFAULT_RECORDS)o[k]={done:DEFAULT_RECORDS[k].done,note:DEFAULT_RECORDS[k].note};return o;}
@@ -515,19 +586,63 @@ try{
     if(Array.isArray(parsed.semangatHistory))semangatHistory=parsed.semangatHistory.slice(-10);
     if(typeof parsed.semangatKondisiShown==='string')semangatKondisiShown=parsed.semangatKondisiShown;
     if(parsed.scheduleVersion!==SCHEDULE_VERSION){
-      /* Migrasi ke v4 (mulai baru 01/12/2026): status/catatan lama milik
-         jadwal 06/11/2026, jadi TIDAK dibawa — kalau dibawa, hari lama
-         yang sudah selesai akan menandai hari baru yang salah. */
-      records={};
-      settings.startDate=DEFAULT_SETTINGS.startDate;
-      settings.startJuz=DEFAULT_SETTINGS.startJuz;
-      settings.totalDays=DEFAULT_SETTINGS.totalDays;
+      /* Migrasi ke v6: target sama seperti v5, jadi catatan v5 DIBAWA
+         (bdone binnadzar mulai dari belum selesai).
+         Hanya jadwal lama (v4 ke bawah) yang direset. */
+      if(parsed.scheduleVersion!==5){
+        records={};
+        settings.startDate=DEFAULT_SETTINGS.startDate;
+        settings.startJuz=DEFAULT_SETTINGS.startJuz;
+        settings.totalDays=DEFAULT_SETTINGS.totalDays;
+      }
+      if(!settings.theme)settings.theme=DEFAULT_SETTINGS.theme;
       migrated=true;
     }
   }
 }catch(e){}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({settings:settings,records:records,semangatHistory:semangatHistory,semangatKondisiShown:semangatKondisiShown,scheduleVersion:SCHEDULE_VERSION}));}catch(e){}}
 if(migrated)save();
+
+/* ================= Tema terang/gelap (v5, BoardUI tokens) ================= */
+function themeEffective(){
+  if(settings.theme==='gelap')return 'gelap';
+  if(settings.theme==='terang')return 'terang';
+  try{return window.matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';}catch(e){return 'terang';}
+}
+function applyTheme(){
+  var eff=themeEffective();
+  document.documentElement.setAttribute('data-theme',eff==='gelap'?'dark':'light');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=eff==='gelap'?'#0A120E':'#F7F2E7';
+  return eff;
+}
+function setTheme(t){
+  settings.theme=t;save();applyTheme();render();
+  toast(t==='terang'?'Tema terang aktif.':t==='gelap'?'Tema gelap aktif.':'Tema mengikuti sistem.');
+}
+try{
+  if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){
+    if(settings.theme==='sistem'){applyTheme();render();}
+  });
+}catch(e){}
+/* Count-up ala BoardUI: angka % naik dari 0, 600ms ease-out (emil) */
+function countUp(){
+  if(semangatRM())return;
+  document.querySelectorAll('.hero-pct,.ring-center b').forEach(function(el){
+    var node=el.childNodes&&el.childNodes[0];
+    if(!node||node.nodeType!==3)return;
+    var m=/^(\d+)/.exec(node.nodeValue||'');
+    if(!m)return;
+    var target=+m[1],t0=null;
+    var step=function(ts){
+      if(t0===null)t0=ts;
+      var p=Math.min(1,(ts-t0)/600),e=1-Math.pow(1-p,3);
+      node.nodeValue=Math.round(target*e)+'%';
+      if(p<1)requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
 
 var ui={tab:'beranda',period:'hari',focus:isoOf(todayDate()),sheetDay:null,confirmReset:false,putaranView:null};
 var schedule=[];
@@ -555,7 +670,21 @@ function buildSchedule(){
   }
 }
 buildSchedule();
-function rec(day){return records[day]||{done:false,note:''};}
+/* Binnadzar: 5 halaman/hari, Juz 15 -> Juz 1, 2 hari per juz
+   (hal. 1-5 lalu 6-10), lalu berulang. Putaran 1 = hari 1-30. */
+function binnadzarFor(day){
+  var c=(day-1)%30;
+  return {juz:15-Math.floor(c/2), start:(c%2===0?1:6), end:(c%2===0?5:10), putaran:Math.floor((day-1)/30)+1};
+}
+function isBinnadzarDone(day){return !!rec(day).bdone;}
+function binnadzarCardHTML(day){
+  var b=binnadzarFor(day),done=isBinnadzarDone(day),e=entryByDay(day);
+  return '<section class="card"><span class="label">Binnadzar · Hari ke-'+day+'</span>'
+    +'<div class="next-card" style="margin-top:12px"><span class="nc-ic">'+IC.book+'</span><div><b>Juz '+b.juz+' · Hal. '+b.start+'–'+b.end+'</b><span>'+(e?NAMA_HARI[e.date.getDay()]+', '+e.dmy+' · ':'')+'5 halaman · Putaran '+b.putaran+' · '+(done?'Selesai':'Belum selesai')+'</span></div></div>'
+    +'<p class="hint" style="margin:10px 0 12px">Hari ini total '+(settings.pagesPerDay+5)+' halaman: '+settings.pagesPerDay+' target hafalan + 5 binnadzar.</p>'
+    +'<button type="button" class="btn '+(done?'btn-teal is-done check-pop':'btn-teal')+'" data-action="toggle-binnadzar" data-day="'+day+'" aria-pressed="'+done+'">'+(done?IC.checkDraw+'Binnadzar Selesai — Ketuk untuk Batalkan':IC.check+'Tandai Binnadzar Selesai')+'</button></section>';
+}
+function rec(day){return records[day]||{done:false,bdone:false,note:''};}
 function isDone(e){return !!rec(e.day).done;}
 function entryByKey(key){for(var i=0;i<schedule.length;i++)if(schedule[i].key===key)return schedule[i];return null;}
 function entryByDay(day){return schedule[day-1]||null;}
@@ -572,9 +701,10 @@ clampFocus();
 /* ================= Statistik ================= */
 function stats(){
   var t=isoOf(todayDate());
-  var done=0,past=0,missed=0;
+  var done=0,past=0,missed=0,bdone=0;
   schedule.forEach(function(e){
     if(isDone(e))done++;
+    if(rec(e.day).bdone)bdone++;
     if(e.key<t){past++;if(!isDone(e))missed++;}
   });
   /* streak: hitung mundur dari entri terakhir yang sudah lewat / hari ini */
@@ -590,9 +720,14 @@ function stats(){
   }
   var te=todayEntry();
   var curPutaran=te?te.putaran:(nextEntryAfter(t)?nextEntryAfter(t).putaran:(schedule.length?schedule[schedule.length-1].putaran:1));
+  var te2=todayEntry()||nextEntryAfter(t)||schedule[schedule.length-1];
   return{
     done:done,past:past,missed:missed,streak:streak,
     totalPages:done*settings.pagesPerDay,
+    bdone:bdone,bTotalPages:bdone*5,
+    bPct:schedule.length?Math.round(bdone/schedule.length*100):0,
+    bPutaran:te2?binnadzarFor(te2.day).putaran:1,
+    totalPagesAll:done*settings.pagesPerDay+bdone*5,
     pct:schedule.length?Math.round(done/schedule.length*100):0,
     putaran:curPutaran
   };
@@ -933,7 +1068,7 @@ function dayRowHTML(e){
   var t=isoOf(todayDate());
   return '<button type="button" class="day-row'+(e.key===t?' today':'')+'" data-action="open-day" data-day="'+e.day+'" aria-label="Hari ke-'+e.day+', Juz '+e.juz+', halaman '+e.start+' sampai '+e.end+', '+(isDone(e)?'selesai':'belum selesai')+'">'
     +'<span class="d-num"><b>'+e.date.getDate()+'</b><i>'+NAMA_HARI_SINGKAT[e.date.getDay()]+'</i></span>'
-    +'<span class="d-main"><b>Juz '+e.juz+' · Hal. '+e.start+'–'+e.end+'</b><span>Hari ke-'+e.day+' · '+e.dmy+(rec(e.day).note?' · Ada catatan':'')+'</span></span>'
+    +'<span class="d-main"><b>Juz '+e.juz+' · Hal. '+e.start+'–'+e.end+'</b><span>Hari ke-'+e.day+' · '+e.dmy+(rec(e.day).note?' · Ada catatan':'')+' · Bin Juz '+binnadzarFor(e.day).juz+' '+binnadzarFor(e.day).start+'–'+binnadzarFor(e.day).end+(isBinnadzarDone(e.day)?' ✓':'')+'</span></span>'
     +pillHTML(e)+'</button>';
 }
 function periodLabel(){
@@ -947,8 +1082,10 @@ function periodLabel(){
 }
 function topbarHTML(title,sub){
   var lbl=periodLabel();
+  var eff=themeEffective();
   return '<div class="topbar">'
-    +'<h1 class="page-title">'+esc(title)+'</h1>'
+    +'<div class="page-title-row"><h1 class="page-title">'+esc(title)+'</h1>'
+    +'<button type="button" class="theme-btn" data-action="toggle-theme" aria-label="Ganti tema, saat ini '+(eff==='gelap'?'gelap':'terang')+'">'+(eff==='gelap'?IC.moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>')+'</button></div>'
     +(sub?'<p class="page-sub">'+esc(sub)+'</p>':'')
     +'<div class="seg" role="tablist" aria-label="Rentang tampilan">'
     +'<button type="button" role="tab" data-action="period" data-period="hari" aria-selected="'+(ui.period==='hari')+'">Hari</button>'
@@ -1004,6 +1141,7 @@ function renderBeranda(){
     if(nx){
       html+='<button type="button" class="btn '+(isDone(nx)?'btn-primary is-done check-pop':'btn-primary')+'" data-action="toggle-done" data-day="'+nx.day+'">'
         +(isDone(nx)?IC.checkDraw+'Sudah Selesai — Hari ke-'+nx.day:IC.check+'Tandai Selesai — Hari ke-'+nx.day)+'</button><div style="height:16px"></div>';
+      html+=binnadzarCardHTML(nx.day);
     }
   }else if(focusEntry){
     var e=focusEntry,done=isDone(e);
@@ -1016,7 +1154,8 @@ function renderBeranda(){
       +'</div>'
       +'<div class="hero-arch" aria-hidden="true"></div></section>'
       +'<button type="button" class="btn '+(done?'btn-primary is-done check-pop':'btn-primary')+'" data-action="toggle-done" data-day="'+e.day+'" aria-pressed="'+done+'">'
-      +(done?IC.checkDraw+'Sudah Selesai — Ketuk untuk Batalkan':IC.check+'Tandai Selesai')+'</button><div style="height:16px"></div>';
+      +(done?IC.checkDraw+'Sudah Selesai — Ketuk untuk Batalkan':IC.check+'Tandai Selesai')+'</button><div style="height:16px"></div>'
+      +binnadzarCardHTML(e.day);
   }else{
     html+='<section class="card"><h3>Tidak ada jadwal</h3><p class="hint">Tanggal ini di luar rentang jadwal persiapan.</p></section>';
   }
@@ -1028,7 +1167,7 @@ function renderBeranda(){
   html+='<div class="metrics">'
     +'<div class="metric"><div class="m-top">'+IC.cal+'<span>Hari Persiapan</span></div><div class="m-val">'+(te?te.day:0)+' <small>/ '+settings.totalDays+'</small></div><div class="m-sub">hari menuju Ramadhan</div></div>'
     +'<div class="metric"><div class="m-top">'+IC.flame+'<span>Streak</span></div><div class="m-val">'+st.streak+' <small>hari</small></div><div class="m-sub">berturut-turut selesai</div></div>'
-    +'<div class="metric"><div class="m-top">'+IC.book+'<span>Halaman Terbaca</span></div><div class="m-val">'+st.totalPages+' <small>hlm</small></div><div class="m-sub">dari '+(settings.totalDays*settings.pagesPerDay)+' halaman target</div>'+sparklineSVG()+'</div>'
+    +'<div class="metric"><div class="m-top">'+IC.book+'<span>Halaman Terbaca</span></div><div class="m-val">'+st.totalPagesAll+' <small>hlm</small></div><div class="m-sub">dari '+(settings.totalDays*(settings.pagesPerDay+5))+' halaman ('+(settings.totalDays*settings.pagesPerDay)+' target + '+(settings.totalDays*5)+' binnadzar)</div>'+sparklineSVG()+'</div>'
     +'<div class="metric"><div class="m-top">'+IC.layers+'<span>Putaran Juz</span></div><div class="m-val">Ke-'+st.putaran+'</div><div class="m-sub">dari '+maxPutaranVal()+' putaran direncanakan</div></div>'
     +'</div>';
 
@@ -1036,7 +1175,8 @@ function renderBeranda(){
   var base=focusEntry||nextEntryAfter(ui.focus);
   var besok=base?entryByDay(base.day+1):null;
   if(besok){
-    html+='<section class="card"><span class="label">Besok · Hari ke-'+besok.day+'</span><div class="next-card" style="margin-top:12px"><span class="nc-ic">'+IC.moon+'</span><div><b>Juz '+besok.juz+' · Hal. '+besok.start+'–'+besok.end+'</b><span>'+NAMA_HARI[besok.date.getDay()]+', '+besok.dmy+' · '+besok.pages+' halaman · Putaran '+besok.putaran+'</span></div></div></section>';
+    var bb=binnadzarFor(besok.day);
+    html+='<section class="card"><span class="label">Besok · Hari ke-'+besok.day+'</span><div class="next-card" style="margin-top:12px"><span class="nc-ic">'+IC.moon+'</span><div><b>Juz '+besok.juz+' · Hal. '+besok.start+'–'+besok.end+'</b><span>'+NAMA_HARI[besok.date.getDay()]+', '+besok.dmy+' · '+besok.pages+' halaman · Putaran '+besok.putaran+'</span><span>Binnadzar: Juz '+bb.juz+' · Hal. '+bb.start+'–'+bb.end+' · Putaran '+bb.putaran+'</span></div></div></section>';
   }
 
   /* --- Daftar sesuai rentang --- */
@@ -1066,6 +1206,8 @@ function renderJadwal(){
       html+='<section class="card"><span class="label">Detail Hari</span><div style="height:12px"></div>'+dayRowHTML(e)
         +'<div class="kv" style="margin-top:10px"><span>Urutan halaman</span><b>'+e.urutanStart+'–'+e.urutanEnd+'</b></div>'
         +'<div class="kv"><span>Juz berikutnya</span><b>Juz '+e.nextJuz+'</b></div>'
+        +'<div class="kv"><span>Binnadzar</span><b>Juz '+binnadzarFor(e.day).juz+' · Hal. '+binnadzarFor(e.day).start+'–'+binnadzarFor(e.day).end+' · Putaran '+binnadzarFor(e.day).putaran+'</b></div>'
+        +'<div class="kv"><span>Binnadzar status</span><b>'+(isBinnadzarDone(e.day)?'✓ Selesai':'✗ Belum selesai')+'</b></div>'
         +'<div class="kv"><span>Catatan</span><b>'+(rec(e.day).note?esc(rec(e.day).note):'—')+'</b></div></section>';
     }else{
       html+='<section class="card"><h3>Di Luar Jadwal</h3><p class="hint">Tanggal ini tidak termasuk dalam '+settings.totalDays+' hari persiapan.</p></section>';
@@ -1116,6 +1258,12 @@ function renderProgres(){
     +'<div class="rs"><span>Halaman terbaca</span><b>'+st.totalPages+' hlm</b></div>'
     +'<div class="rs"><span>Streak</span><b>'+st.streak+' hari</b></div>'
     +'</div></div></section>';
+
+  /* Binnadzar */
+  html+='<section class="card"><h3>Binnadzar</h3><p class="hint">5 halaman setiap hari, Juz 15 ke Juz 1 lalu berulang · Putaran '+st.bPutaran+'.</p>'
+    +'<div class="rs"><span>Hari binnadzar selesai</span><b>'+st.bdone+' dari '+settings.totalDays+' hari</b></div>'
+    +'<div class="rs"><span>Halaman binnadzar</span><b>'+st.bTotalPages+' dari '+(settings.totalDays*5)+' hlm · '+st.bPct+'%</b></div>'
+    +'<div style="height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:10px"><div style="height:100%;width:'+st.bPct+'%;background:var(--teal);border-radius:999px;transition:width 500ms var(--ease-out)"></div></div></section>';
 
   /* Grafik per minggu */
   var weeks=weeksGrouped();
@@ -1176,6 +1324,13 @@ function renderPengaturan(){
     +'<div class="field"><label for="set-pages">Halaman per hari</label><input type="number" id="set-pages" min="1" max="20" inputmode="numeric" value="'+settings.pagesPerDay+'" /><p class="f-hint">Setiap hari membaca sejumlah halaman ini dari awal juz (10 halaman pertama tiap juz; Juz 1 hal. 1–10, Juz 2 hal. 21–30, dan seterusnya).</p></div>'
     +'<button type="button" class="btn btn-primary" data-action="save-settings">'+IC.save+'Simpan Pengaturan</button></section>';
 
+  html+='<section class="card"><h3>Tema Tampilan</h3><p class="hint">Terang untuk siang, gelap untuk malam. Sistem mengikuti pengaturan iPhone.</p>'
+    +'<div class="seg" role="tablist" aria-label="Tema tampilan" style="margin-bottom:12px">'
+    +'<button type="button" role="tab" data-action="set-theme" data-theme="terang" aria-selected="'+(settings.theme==='terang')+'">Terang</button>'
+    +'<button type="button" role="tab" data-action="set-theme" data-theme="gelap" aria-selected="'+(settings.theme==='gelap')+'">Gelap</button>'
+    +'<button type="button" role="tab" data-action="set-theme" data-theme="sistem" aria-selected="'+(settings.theme==='sistem')+'">Sistem</button>'
+    +'</div>'
+    +'<p class="f-hint" style="font-size:12.5px;color:var(--ink-3);margin:0">Tombol bulan/matahari di atas setiap halaman juga mengganti tema dengan cepat.</p></section>';
   html+='<section class="card"><h3>Pengingat Harian</h3><p class="hint">Notifikasi muncul saat aplikasi terbuka pada jam pengingat dan target hari itu belum selesai. Status izin notifikasi: '+esc(notifState)+'.</p>'
     +'<div class="switch-row"><div class="sw-txt"><b>Aktifkan pengingat</b><span>Ingatkan target hafalan setiap hari</span></div>'
     +'<label class="switch"><input type="checkbox" id="set-reminder-on" '+(settings.reminderOn?'checked':'')+' aria-label="Aktifkan pengingat harian" /><span class="track"></span></label></div>'
@@ -1184,12 +1339,12 @@ function renderPengaturan(){
     +(notifState==='default'?'<div style="height:10px"></div><button type="button" class="btn btn-ghost" data-action="notif-permission">Izinkan Notifikasi</button>':'')
     +'</section>';
 
-  html+='<section class="card"><h3>Ekspor &amp; Impor CSV</h3><p class="hint">Kolom: Hari ke, Tanggal, Juz, Halaman Awal, Halaman Akhir, Jumlah Halaman, Status, Catatan, Urutan Halaman, Putaran Juz, Juz Berikutnya.</p>'
+  html+='<section class="card"><h3>Ekspor &amp; Impor CSV</h3><p class="hint">Kolom: Hari ke, Tanggal, Juz, Halaman Awal, Halaman Akhir, Jumlah Halaman, Status, Catatan, Urutan Halaman, Putaran Juz, Juz Berikutnya, Binnadzar Juz, Binnadzar Halaman Awal, Binnadzar Halaman Akhir, Binnadzar Status.</p>'
     +'<div class="btn-row"><button type="button" class="btn btn-ghost" data-action="export-csv">'+IC.download+'Ekspor CSV</button>'
     +'<button type="button" class="btn btn-ghost" data-action="import-csv">'+IC.upload+'Impor CSV</button></div>'
     +'<p class="f-hint" style="font-size:12.5px;color:var(--ink-3);margin-top:10px">Impor akan mengganti tanggal mulai, total hari, status, dan catatan mengikuti isi berkas.</p></section>';
 
-  html+='<section class="card"><h3>Reset Data</h3><p class="hint">Hapus semua status selesai dan catatan, lalu kembali ke jadwal awal (mulai 01/12/2026 dari Juz 1, 81 hari, 10 halaman per hari, Juz 1–15 berulang, belum ada yang selesai).</p>'
+  html+='<section class="card"><h3>Reset Data</h3><p class="hint">Hapus semua status selesai (target dan binnadzar) dan catatan, lalu kembali ke jadwal awal (mulai 01/12/2026 dari Juz 1, 81 hari, 10 halaman target + 5 halaman binnadzar per hari, Juz 1–15 berulang, binnadzar Juz 15 turun ke Juz 1, belum ada yang selesai).</p>'
     +'<button type="button" class="btn btn-danger" data-action="reset-ask">'+IC.trash+'Reset Semua Data</button></section>';
   return html;
 }
@@ -1219,8 +1374,12 @@ function renderSheet(){
     +'<div class="kv"><span>Putaran juz</span><b>Putaran '+e.putaran+'</b></div>'
     +'<div class="kv"><span>Juz berikutnya</span><b>Juz '+e.nextJuz+'</b></div>'
     +'<div class="kv"><span>Status</span><b>'+(done?'✓ Selesai':'✗ Belum selesai')+'</b></div>'
+    +'<div class="kv"><span>Binnadzar</span><b>Juz '+binnadzarFor(e.day).juz+' · Hal. '+binnadzarFor(e.day).start+'–'+binnadzarFor(e.day).end+' · Putaran '+binnadzarFor(e.day).putaran+'</b></div>'
+    +'<div class="kv"><span>Binnadzar status</span><b>'+(isBinnadzarDone(e.day)?'✓ Selesai':'✗ Belum selesai')+'</b></div>'
     +'<div style="height:16px"></div>'
     +'<button type="button" class="btn '+(done?'btn-primary is-done check-pop':'btn-primary')+'" data-action="toggle-done" data-day="'+e.day+'" aria-pressed="'+done+'">'+(done?IC.checkDraw+'Sudah Selesai — Ketuk untuk Batalkan':IC.check+'Tandai Selesai')+'</button>'
+    +'<div style="height:10px"></div>'
+    +'<button type="button" class="btn '+(isBinnadzarDone(e.day)?'btn-teal is-done check-pop':'btn-teal')+'" data-action="toggle-binnadzar" data-day="'+e.day+'" aria-pressed="'+isBinnadzarDone(e.day)+'">'+(isBinnadzarDone(e.day)?IC.checkDraw+'Binnadzar Selesai — Ketuk untuk Batalkan':IC.check+'Tandai Binnadzar Selesai')+'</button>'
     +'<div class="field" style="margin-top:18px"><label for="note-input">Catatan</label>'
     +'<textarea id="note-input" placeholder="Tulis catatan hafalan hari ini…" aria-label="Catatan hari ke-'+e.day+'">'+esc(r.note)+'</textarea></div>'
     +'<button type="button" class="btn btn-ghost" data-action="save-note" data-day="'+e.day+'">'+IC.save+'Simpan Catatan</button>'
@@ -1243,6 +1402,7 @@ function render(){
   });
   renderSheet();
   initSemangat();
+  countUp();
   window.scrollTo(0,0);
 }
 var toastTimer=null;
@@ -1257,11 +1417,11 @@ function vibrate(){if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}}
 /* ================= CSV ================= */
 function csvEscape(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 function exportCSV(){
-  var head=['Hari ke','Tanggal','Juz','Halaman Awal','Halaman Akhir','Jumlah Halaman','Status','Catatan','Urutan Halaman','Putaran Juz','Juz Berikutnya'];
+  var head=['Hari ke','Tanggal','Juz','Halaman Awal','Halaman Akhir','Jumlah Halaman','Status','Catatan','Urutan Halaman','Putaran Juz','Juz Berikutnya','Binnadzar Juz','Binnadzar Halaman Awal','Binnadzar Halaman Akhir','Binnadzar Status'];
   var lines=[head.join(',')];
   schedule.forEach(function(e){
-    var r=rec(e.day);
-    lines.push([e.day,e.dmy,e.juz,e.start,e.end,e.pages,(r.done?'✓':'✗'),r.note,(e.urutanStart+'–'+e.urutanEnd),e.putaran,e.nextJuz].map(csvEscape).join(','));
+    var r=rec(e.day),b=binnadzarFor(e.day);
+    lines.push([e.day,e.dmy,e.juz,e.start,e.end,e.pages,(r.done?'✓':'✗'),r.note,(e.urutanStart+'–'+e.urutanEnd),e.putaran,e.nextJuz,b.juz,b.start,b.end,(r.bdone?'✓':'✗')].map(csvEscape).join(','));
   });
   var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
   var a=document.createElement('a');
@@ -1306,7 +1466,7 @@ function importCSV(text){
     if(m&&day===1)firstDate=m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);
     var jz=parseInt(r[2],10);if(jz>=1&&jz<=15&&day===1)firstJuz=jz;
     var p=parseInt(r[5],10);if(p&&day===1)ppd=p;
-    newRecords[day]={done:(r[6]||'').indexOf('✓')>=0,note:(r[7]||'').trim()};
+    newRecords[day]={done:(r[6]||'').indexOf('✓')>=0,bdone:(r[14]||'').indexOf('✓')>=0,note:(r[7]||'').trim()};
   });
   if(!count)throw new Error('Format tidak dikenali');
   if(firstDate)settings.startDate=firstDate;
@@ -1322,9 +1482,16 @@ function importCSV(text){
 /* ================= Aksi ================= */
 function toggleDone(day){
   var r=rec(day);
-  records[day]={done:!r.done,note:r.note||''};
+  records[day]={done:!r.done,bdone:r.bdone,note:r.note||''};
   save();vibrate();
   toast(records[day].done?'Hari ke-'+day+' ditandai selesai.':'Hari ke-'+day+' dikembalikan ke belum selesai.');
+  render();
+}
+function toggleBinnadzar(day){
+  var r=rec(day);
+  records[day]={done:r.done,bdone:!r.bdone,note:r.note||''};
+  save();vibrate();
+  toast(records[day].bdone?'Binnadzar hari ke-'+day+' ditandai selesai.':'Binnadzar hari ke-'+day+' dikembalikan ke belum selesai.');
   render();
 }
 document.addEventListener('click',function(ev){
@@ -1334,7 +1501,9 @@ document.addEventListener('click',function(ev){
     return;
   }
   var a=el.getAttribute('data-action');
-  if(a==='tab'){ui.tab=el.getAttribute('data-tab');render();}
+  if(a==='toggle-theme'){setTheme(themeEffective()==='gelap'?'terang':'gelap');}
+  else if(a==='set-theme'){setTheme(el.getAttribute('data-theme'));}
+  else if(a==='tab'){ui.tab=el.getAttribute('data-tab');render();}
   else if(a==='period'){ui.period=el.getAttribute('data-period');render();}
   else if(a==='step'){
     var dir=+el.getAttribute('data-dir'),f=parseISO(ui.focus);
@@ -1344,6 +1513,7 @@ document.addEventListener('click',function(ev){
     ui.focus=isoOf(f);clampFocus();render();
   }
   else if(a==='toggle-done'){toggleDone(+el.getAttribute('data-day'));}
+  else if(a==='toggle-binnadzar'){toggleBinnadzar(+el.getAttribute('data-day'));}
   else if(a==='open-day'){ui.sheetDay=+el.getAttribute('data-day');renderSheet();}
   else if(a==='close-sheet'){ui.sheetDay=null;ui.confirmReset=false;renderSheet();}
   else if(a==='overlay'){if(ev.target===el){ui.sheetDay=null;ui.confirmReset=false;renderSheet();}}
@@ -1351,7 +1521,7 @@ document.addEventListener('click',function(ev){
     var day=+el.getAttribute('data-day');
     var ta=document.getElementById('note-input');
     var r=rec(day);
-    records[day]={done:r.done,note:ta?ta.value:''};
+    records[day]={done:r.done,bdone:r.bdone,note:ta?ta.value:''};
     save();toast('Catatan hari ke-'+day+' disimpan.');
     ui.sheetDay=null;render();
   }
@@ -1432,6 +1602,7 @@ try{
   document.head.appendChild(l);
 }catch(e){}
 
+applyTheme();
 render();
 </script>
 </body>
