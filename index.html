@@ -500,7 +500,7 @@ body,.card,.metric,.day-row,.bottom-nav,.sheet,.topbar,.seg,.field input,.field 
 @keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes popIn{from{transform:scale(.9)}to{transform:scale(1)}}
 .hero{transform-origin:top center;animation:paperRise 520ms var(--ease-out) both}
-.page{animation:pageIn .32s var(--ease-out)}
+.page{animation:pageIn .38s var(--ease-out)}
 .day-list .day-row{animation:rowIn 420ms var(--ease-out) both}
 .day-list .day-row:nth-child(2){animation-delay:45ms}
 .day-list .day-row:nth-child(3){animation-delay:90ms}
@@ -522,6 +522,29 @@ body,.card,.metric,.day-row,.bottom-nav,.sheet,.topbar,.seg,.field input,.field 
 }
 .btn-teal.is-done{background:rgba(15,118,110,0.12);color:var(--teal);border-color:var(--teal)}
 html[data-theme="dark"] .btn-teal.is-done{background:rgba(45,212,191,0.14);color:#2DD4BF;border-color:rgba(45,212,191,0.45)}
+
+/* ===== v7 — animasi yang lebih kelihatan ===== */
+@keyframes archDraw{from{clip-path:inset(0 0 100% 0);opacity:0}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes heroRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero-arch{animation:archDraw 900ms var(--ease-out) 100ms both}
+.hero-arch::after{animation:archDraw 900ms var(--ease-out) 350ms both}
+.hero-title{animation:heroRise 520ms var(--ease-out) 120ms both}
+.hero-meta{animation:heroRise 520ms var(--ease-out) 220ms both}
+.hero-foot{animation:heroRise 520ms var(--ease-out) 300ms both}
+.hero .pill{animation:popIn 340ms var(--ease-spring) 320ms both}
+.bin-card{animation:rowIn 500ms var(--ease-out) 160ms both}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
+.burst i{position:absolute;width:9px;height:13px;border-radius:2px;will-change:transform,opacity}
+@media (prefers-reduced-motion: reduce){
+  .hero-arch,.hero-arch::after,.hero-title,.hero-meta,.hero-foot,.hero .pill,.bin-card{animation:none !important}
+}
+
+/* ===== v8 — ikon tema morphing (Kobra) ===== */
+@keyframes iconMorph{from{opacity:0;transform:rotate(-90deg) scale(.55)}to{opacity:1;transform:rotate(0deg) scale(1)}}
+.theme-btn svg{animation:iconMorph 380ms var(--ease-spring)}
+@media (prefers-reduced-motion: reduce){
+  .theme-btn svg{animation:none !important}
+}
 </style>
 </head>
 <body>
@@ -548,6 +571,7 @@ html[data-theme="dark"] .btn-teal.is-done{background:rgba(45,212,191,0.14);color
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="sheet-root"></div>
+<div id="burst-root" class="burst" aria-hidden="true"></div>
 <input type="file" id="csv-file" class="hidden-file" accept=".csv,text/csv" aria-hidden="true" tabindex="-1" />
 
 <script>
@@ -567,7 +591,7 @@ function todayDate(){var n=new Date();return new Date(n.getFullYear(),n.getMonth
 
 /* ================= State ================= */
 var LS_KEY='tarawih-tracker.v1';
-var SCHEDULE_VERSION=6; /* v6: target sama seperti v5 + jalur Binnadzar 5 hlm/hari, Juz 15 turun ke Juz 1, 2 hari per juz, berputar */
+var SCHEDULE_VERSION=8; /* v8: sama seperti v7 + ikon tema morphing (Kobra) + angka bergulir (AffectUI) */
 var DEFAULT_SETTINGS={startDate:'2026-12-01',startJuz:1,totalDays:81,pagesPerDay:10,nama:'FIKRI ABI',reminderOn:false,reminderTime:'05:00',lastReminded:'',theme:'terang'};
 /* Status awal: hari ke-1 s.d. 5 sudah selesai (06/11 Juz 1, 07/11 Juz 2, 09/11 Juz 3, 10/11 Juz 4, 11/11 Juz 5) — total 50 halaman, streak 5 */
 var DEFAULT_RECORDS={}; /* v4: mulai baru — belum ada hari yang selesai */
@@ -586,10 +610,10 @@ try{
     if(Array.isArray(parsed.semangatHistory))semangatHistory=parsed.semangatHistory.slice(-10);
     if(typeof parsed.semangatKondisiShown==='string')semangatKondisiShown=parsed.semangatKondisiShown;
     if(parsed.scheduleVersion!==SCHEDULE_VERSION){
-      /* Migrasi ke v6: target sama seperti v5, jadi catatan v5 DIBAWA
-         (bdone binnadzar mulai dari belum selesai).
-         Hanya jadwal lama (v4 ke bawah) yang direset. */
-      if(parsed.scheduleVersion!==5){
+      /* Migrasi ke v8: jadwal v4-v8 semuanya sama (mulai 01/12/2026),
+         jadi catatan v4 ke atas DIBAWA. Hanya jadwal lama (v3 ke bawah,
+         mulai 06/11/2026) yang direset. */
+      if(parsed.scheduleVersion<4){
         records={};
         settings.startDate=DEFAULT_SETTINGS.startDate;
         settings.startJuz=DEFAULT_SETTINGS.startJuz;
@@ -625,10 +649,57 @@ try{
     if(settings.theme==='sistem'){applyTheme();render();}
   });
 }catch(e){}
+/* Ledakan kertas (papercraft): serpihan emas + hijau dari tombol saat
+   menandai selesai. transform/opacity saja, dimatikan kalau kurangi gerakan. */
+function paperBurst(cx,cy){
+  if(semangatRM())return;
+  var root=document.getElementById('burst-root');
+  if(!root||!root.appendChild)return;
+  var colors=['#B98A2F','#C9A86A','#14532D','#7ED491','#F1EAD9','#0F766E'];
+  for(var i=0;i<16;i++){
+    var p=document.createElement('i');
+    p.style.left=cx+'px';p.style.top=cy+'px';
+    p.style.background=colors[i%colors.length];
+    if(!p.animate)continue;
+    var dx=(Math.random()*180-90),dy=-(40+Math.random()*110),rot=(Math.random()*540-270);
+    root.appendChild(p);
+    var anim=p.animate([
+      {transform:'translate(-50%,-50%) rotate(0deg)',opacity:1},
+      {transform:'translate(calc(-50% + '+(dx*0.6)+'px), calc(-50% + '+(dy*0.55)+'px)) rotate('+(rot*0.6)+'deg)',opacity:1,offset:0.45},
+      {transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+(dy+150)+'px)) rotate('+rot+'deg)',opacity:0}
+    ],{duration:750+Math.random()*250,easing:'cubic-bezier(0.22,1,0.36,1)'});
+    (function(el,a){a.onfinish=function(){if(el.parentNode)el.parentNode.removeChild(el);};})(p,anim);
+  }
+}
+function burstFromButton(action,day){
+  try{
+    var btns=document.querySelectorAll('[data-action="'+action+'"][data-day="'+day+'"]');
+    for(var i=0;i<btns.length;i++){
+      var r=btns[i].getBoundingClientRect&&btns[i].getBoundingClientRect();
+      if(r&&r.width){paperBurst(r.left+r.width/2,r.top+r.height/2);return;}
+    }
+  }catch(e){}
+}
 /* Count-up ala BoardUI: angka % naik dari 0, 600ms ease-out (emil) */
 function countUp(){
   if(semangatRM())return;
-  document.querySelectorAll('.hero-pct,.ring-center b').forEach(function(el){
+  var ring=document.querySelector('.ring-fg');
+  if(ring){
+    try{
+      var C=parseFloat(ring.getAttribute('stroke-dasharray'))||402.1;
+      var target=parseFloat(ring.getAttribute('stroke-dashoffset'))||0;
+      ring.style.strokeDashoffset=C;
+      var t0=null;
+      var step=function(ts){
+        if(t0===null)t0=ts;
+        var p=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-p,3);
+        ring.style.strokeDashoffset=C+(target-C)*e;
+        if(p<1)requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }catch(e){}
+  }
+  document.querySelectorAll('.hero-pct,.ring-center b,.metric .m-val').forEach(function(el){
     var node=el.childNodes&&el.childNodes[0];
     if(!node||node.nodeType!==3)return;
     var m=/^(\d+)/.exec(node.nodeValue||'');
@@ -679,7 +750,7 @@ function binnadzarFor(day){
 function isBinnadzarDone(day){return !!rec(day).bdone;}
 function binnadzarCardHTML(day){
   var b=binnadzarFor(day),done=isBinnadzarDone(day),e=entryByDay(day);
-  return '<section class="card"><span class="label">Binnadzar · Hari ke-'+day+'</span>'
+  return '<section class="card bin-card"><span class="label">Binnadzar · Hari ke-'+day+'</span>'
     +'<div class="next-card" style="margin-top:12px"><span class="nc-ic">'+IC.book+'</span><div><b>Juz '+b.juz+' · Hal. '+b.start+'–'+b.end+'</b><span>'+(e?NAMA_HARI[e.date.getDay()]+', '+e.dmy+' · ':'')+'5 halaman · Putaran '+b.putaran+' · '+(done?'Selesai':'Belum selesai')+'</span></div></div>'
     +'<p class="hint" style="margin:10px 0 12px">Hari ini total '+(settings.pagesPerDay+5)+' halaman: '+settings.pagesPerDay+' target hafalan + 5 binnadzar.</p>'
     +'<button type="button" class="btn '+(done?'btn-teal is-done check-pop':'btn-teal')+'" data-action="toggle-binnadzar" data-day="'+day+'" aria-pressed="'+done+'">'+(done?IC.checkDraw+'Binnadzar Selesai — Ketuk untuk Batalkan':IC.check+'Tandai Binnadzar Selesai')+'</button></section>';
@@ -1484,6 +1555,7 @@ function toggleDone(day){
   var r=rec(day);
   records[day]={done:!r.done,bdone:r.bdone,note:r.note||''};
   save();vibrate();
+  if(records[day].done)burstFromButton('toggle-done',day);
   toast(records[day].done?'Hari ke-'+day+' ditandai selesai.':'Hari ke-'+day+' dikembalikan ke belum selesai.');
   render();
 }
@@ -1491,6 +1563,7 @@ function toggleBinnadzar(day){
   var r=rec(day);
   records[day]={done:r.done,bdone:!r.bdone,note:r.note||''};
   save();vibrate();
+  if(records[day].bdone)burstFromButton('toggle-binnadzar',day);
   toast(records[day].bdone?'Binnadzar hari ke-'+day+' ditandai selesai.':'Binnadzar hari ke-'+day+' dikembalikan ke belum selesai.');
   render();
 }
